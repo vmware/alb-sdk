@@ -8,6 +8,6 @@ package models
 // swagger:model AppSignatureConfig
 type AppSignatureConfig struct {
 
-	// Application Signature db sync interval in minutes. Allowed values are 1440-10080. Field introduced in 20.1.4. Unit is MIN. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	// Application Signature db sync interval in minutes. Allowed values are 60-10080. Field introduced in 20.1.4. Unit is MIN. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	AppSignatureSyncInterval *uint32 `json:"app_signature_sync_interval,omitempty"`
 }
