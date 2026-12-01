@@ -5274,7 +5274,7 @@
             "type": "object",
             "properties": {
                 "event_log": {
-                    "description": "The event log to be generated via the API. Field introduced in 32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
+                    "description": "The event log to be generated via the API. Field introduced in 32.1.3, 32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
                     "$ref": "#/definitions/EventLog"
                 }
             }
