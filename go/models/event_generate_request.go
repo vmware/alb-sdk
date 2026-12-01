@@ -8,6 +8,6 @@ package models
 // swagger:model EventGenerateRequest
 type EventGenerateRequest struct {
 
-	// The event log to be generated via the API. Field introduced in 32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	// The event log to be generated via the API. Field introduced in 32.1.3, 32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	EventLog *EventLog `json:"event_log,omitempty"`
 }
