@@ -5,7 +5,7 @@
 ---
 swagger: '2.0'
 info:
-    version: '32.1.4'
+    version: '32.1.6'
     title: Avi ReportProfile Object API
     contact:
         name: Avi Networks Inc.
@@ -347,9 +347,6 @@ definitions:
                 type: integer
                 default: 1
                 format: uint32
-            remote_controller:
-                description: "Remote controller request to enable report generation for remote controller. If enabled, the report generation will be done for the remote controller. Field introduced in 32.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
-                $ref: '#/definitions/RemoteController'
             url:
                 description: "url"
                 readOnly: True
