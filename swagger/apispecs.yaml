@@ -189863,6 +189863,12 @@ definitions:
         type: array
         items:
           type: string
+      license_token_hash:
+        description: Hex encoded SHA-256 hash of license_string. Set only for CLS
+          licenses. Field introduced in 32.1.6. Allowed with any value in Enterprise,
+          Essentials, Basic, Enterprise with Cloud Services edition.
+        readOnly: true
+        type: string
       license_type:
         description: ' Allowed with any value in Enterprise, Essentials, Basic, Enterprise
           with Cloud Services edition.'
