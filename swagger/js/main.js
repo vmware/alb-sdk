@@ -1,14 +1,19 @@
 window.loadFile = function(fileName) {
-    var url;
+    // Only the spec files shipped in this directory can be loaded: a bare name
+    // (VirtualService) or /swagger/<name>.yaml. The name comes from the dropdown
+    // or from the page URL, so anything else (other hosts, javascript: URLs)
+    // falls back to the default spec instead of being fetched or linked.
+    var match = /^(?:\/swagger\/)?([A-Za-z0-9_-]+)(?:\.ya?ml)?$/.exec(fileName || '');
 
-    if (fileName && fileName.indexOf('.') === -1) {
-      $('#objectTypeSelector')
-        .val(fileName);
-
-      url = '/swagger/' + fileName + '.yaml';
-    } else {
-      url = fileName;
+    if (!match) {
+      console.warn('Ignoring invalid spec file name');
+      match = [null, 'VirtualService'];
     }
+
+    $('#objectTypeSelector')
+      .val(match[1]);
+
+    var url = '/swagger/' + match[1] + '.yaml';
 
     $('#spec').hide();
 
