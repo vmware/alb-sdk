@@ -588,6 +588,9 @@ public class EventDetails  {
     @JsonProperty("se_objsync_peer_down_details")
     private SeObjsyncPeerDownDetails seObjsyncPeerDownDetails;
 
+    @JsonProperty("se_old_hw_event_details")
+    private SeOldHwEventDetails seOldHwEventDetails;
+
     @JsonProperty("se_pcap_mode_event_details")
     private SePcapModeEventDetails sePcapModeEventDetails;
 
@@ -4794,6 +4797,28 @@ public class EventDetails  {
 
     /**
      * This is the getter method this will return the attribute value.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return seOldHwEventDetails
+     */
+    public SeOldHwEventDetails getSeOldHwEventDetails() {
+        return seOldHwEventDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param seOldHwEventDetails set the seOldHwEventDetails.
+     */
+    public void setSeOldHwEventDetails(SeOldHwEventDetails seOldHwEventDetails) {
+        this.seOldHwEventDetails = seOldHwEventDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
      * Field introduced in 32.1.4.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
      * Default value when not specified in API or module is interpreted by Avi Controller as null.
@@ -6532,6 +6557,7 @@ public class EventDetails  {
   Objects.equals(this.seRateLimiterDropDetails, objEventDetails.seRateLimiterDropDetails)&&
   Objects.equals(this.seQatModeEventDetail, objEventDetails.seQatModeEventDetail)&&
   Objects.equals(this.sePcapModeEventDetails, objEventDetails.sePcapModeEventDetails)&&
+  Objects.equals(this.seOldHwEventDetails, objEventDetails.seOldHwEventDetails)&&
   Objects.equals(this.seInternalGatewayHeartbeatFailedDetails, objEventDetails.seInternalGatewayHeartbeatFailedDetails)&&
   Objects.equals(this.seInternalGatewayHeartbeatSuccessDetails, objEventDetails.seInternalGatewayHeartbeatSuccessDetails)&&
   Objects.equals(this.seHmPoolDetails, objEventDetails.seHmPoolDetails)&&
@@ -6912,6 +6938,7 @@ public class EventDetails  {
                         sb.append("    seMemoryLimitEventDetails: ").append(toIndentedString(seMemoryLimitEventDetails)).append("\n");
                         sb.append("    seNtpSynchronizationFailed: ").append(toIndentedString(seNtpSynchronizationFailed)).append("\n");
                         sb.append("    seObjsyncPeerDownDetails: ").append(toIndentedString(seObjsyncPeerDownDetails)).append("\n");
+                        sb.append("    seOldHwEventDetails: ").append(toIndentedString(seOldHwEventDetails)).append("\n");
                         sb.append("    sePcapModeEventDetails: ").append(toIndentedString(sePcapModeEventDetails)).append("\n");
                         sb.append("    sePersistenceDetails: ").append(toIndentedString(sePersistenceDetails)).append("\n");
                         sb.append("    sePoolLbDetails: ").append(toIndentedString(sePoolLbDetails)).append("\n");
