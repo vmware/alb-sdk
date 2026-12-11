@@ -372,12 +372,13 @@ info:
     Avi DebugServiceEngine object api\n```\n- debug serviceengine <key>\n- show debug\
     \ serviceengine <key>\n```\n\nAPI permission: PERMISSION_SERVICEENGINE\nAvi UserActivity\
     \ object api\n```\n- show useractivity <key>\n```\n\nAPI permission: PERMISSION_USER\n\
-    Avi StringGroup object api\n```\n- configure stringgroup <key>\n- show stringgroup\
-    \ <key>\n```\n\nAPI permission: PERMISSION_STRINGGROUP\nAvi NetworkService object\
-    \ api\n```\n- configure networkservice <key>\n- show networkservice <key>\n```\n\
-    \nAPI permission: PERMISSION_NETWORKSERVICE\nAvi RetentionPolicy object api\n\
-    ```\n- show retentionpolicy <key>\n- configure retentionpolicy <key>\n```\n\n\
-    API permission: PERMISSION_RETENTIONPOLICY\nAvi ApplicationPersistenceProfile\
+    Avi LicenseSummary object api\n```\n- show license summary\n```\n\nAPI permission:\
+    \ PERMISSION_LICENSING\nAvi StringGroup object api\n```\n- configure stringgroup\
+    \ <key>\n- show stringgroup <key>\n```\n\nAPI permission: PERMISSION_STRINGGROUP\n\
+    Avi NetworkService object api\n```\n- configure networkservice <key>\n- show networkservice\
+    \ <key>\n```\n\nAPI permission: PERMISSION_NETWORKSERVICE\nAvi RetentionPolicy\
+    \ object api\n```\n- show retentionpolicy <key>\n- configure retentionpolicy <key>\n\
+    ```\n\nAPI permission: PERMISSION_RETENTIONPOLICY\nAvi ApplicationPersistenceProfile\
     \ object api\n```\n- configure applicationpersistenceprofile <key>\n- show applicationpersistenceprofile\
     \ <key>\n```\n\nAPI permission: PERMISSION_APPLICATIONPERSISTENCEPROFILE\nAvi\
     \ Webhook object api\n```\n- configure webhook <key>\n- show webhook <key>\n```\n\
@@ -3004,6 +3005,19 @@ tags:
 
 
     API permission: PERMISSION_USER
+
+    Contact Info: https://support.broadcom.com<br>Version: 32.2.1<br>BasePath: /api<br>'
+- name: LicenseSummary
+  description: 'Avi LicenseSummary object api
+
+    ```
+
+    - show license summary
+
+    ```
+
+
+    API permission: PERMISSION_LICENSING
 
     Contact Info: https://support.broadcom.com<br>Version: 32.2.1<br>BasePath: /api<br>'
 - name: StringGroup
@@ -15597,6 +15611,58 @@ paths:
         '404':
           description: object not found
   /cloud/{uuid}/gc/:
+    patch:
+      tags:
+      - Cloud
+      description: Patch method to get the specific cloud object using cloud/{uuid}/gc/
+      operationId: PATCH /cloud/{uuid}/gc/
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      parameters:
+      - in: header
+        name: X-Avi-Tenant
+        type: string
+        required: false
+        description: Avi Tenant Header
+      - name: X-Avi-Tenant-UUID
+        in: header
+        type: string
+        required: false
+        description: Avi Tenant Header UUID
+      - name: X-CSRFToken
+        in: header
+        type: string
+        required: false
+        description: Avi Controller may send back CSRF token in the response cookies.
+          The caller should update the request headers with this token else controller
+          will reject requests.
+      - name: X-Avi-Version
+        in: header
+        type: string
+        required: true
+        description: The caller is required to set Avi Version Header to the expected
+          version of configuration. The response from the controller will provide
+          and accept data according to the specified version. The controller will
+          reject POST and PUT requests where the data is not compatible with the specified
+          version.
+      - in: path
+        name: uuid
+        description: UUID of the object to fetch
+        required: true
+        type: string
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: string
+        '401':
+          description: log in failed
+        '404':
+          description: object not found
     put:
       tags:
       - Cloud
@@ -15641,58 +15707,6 @@ paths:
           type: object
           additionalProperties:
             type: string
-      - in: path
-        name: uuid
-        description: UUID of the object to fetch
-        required: true
-        type: string
-      security:
-      - basicAuth: []
-      responses:
-        '200':
-          description: OK
-          schema:
-            type: string
-        '401':
-          description: log in failed
-        '404':
-          description: object not found
-    patch:
-      tags:
-      - Cloud
-      description: Patch method to get the specific cloud object using cloud/{uuid}/gc/
-      operationId: PATCH /cloud/{uuid}/gc/
-      consumes:
-      - application/json
-      produces:
-      - application/json
-      parameters:
-      - in: header
-        name: X-Avi-Tenant
-        type: string
-        required: false
-        description: Avi Tenant Header
-      - name: X-Avi-Tenant-UUID
-        in: header
-        type: string
-        required: false
-        description: Avi Tenant Header UUID
-      - name: X-CSRFToken
-        in: header
-        type: string
-        required: false
-        description: Avi Controller may send back CSRF token in the response cookies.
-          The caller should update the request headers with this token else controller
-          will reject requests.
-      - name: X-Avi-Version
-        in: header
-        type: string
-        required: true
-        description: The caller is required to set Avi Version Header to the expected
-          version of configuration. The response from the controller will provide
-          and accept data according to the specified version. The controller will
-          reject POST and PUT requests where the data is not compatible with the specified
-          version.
       - in: path
         name: uuid
         description: UUID of the object to fetch
@@ -75313,6 +75327,52 @@ paths:
             type: string
         '401':
           description: log in failed
+  /licensing/summary:
+    get:
+      tags:
+      - LicenseSummary
+      description: /licensing/summary
+      operationId: GET /licensing/summary
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      parameters:
+      - in: header
+        name: X-Avi-Tenant
+        type: string
+        required: false
+        description: Avi Tenant Header
+      - name: X-Avi-Tenant-UUID
+        in: header
+        type: string
+        required: false
+        description: Avi Tenant Header UUID
+      - name: X-Avi-Version
+        in: header
+        type: string
+        required: true
+        description: The caller is required to set Avi Version Header to the expected
+          version of configuration. The response from the controller will provide
+          and accept data according to the specified version. The controller will
+          reject POST and PUT requests where the data is not compatible with the specified
+          version.
+      - name: X-CSRFToken
+        in: header
+        type: string
+        required: false
+        description: Avi Controller may send back CSRF token in the response cookies.
+          The caller should update the request headers with this token else controller
+          will reject requests.
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/LicenseSummary'
+        '401':
+          description: log in failed
   /poolgroupdeploymentpolicy:
     get:
       tags:
@@ -97522,6 +97582,14 @@ definitions:
     required:
     - provider_ref
     properties:
+      mode:
+        description: WAF mode for the application specific rules. This can be either
+          detection, enforcement or evaluation. If this is not set, the WAF Policy
+          mode is used. This only takes effect if the policy allows mode delegation.
+          Enum options - WAF_MODE_DETECTION_ONLY, WAF_MODE_ENFORCEMENT, WAF_MODE_EVALUATION.
+          Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials,
+          Basic, Enterprise with Cloud Services edition.
+        type: string
       provider_ref:
         description: The external provide for the rules. It is a reference to an object
           of type WafApplicationSignatureProvider. Field introduced in 20.1.1. Allowed
@@ -103043,12 +103111,12 @@ definitions:
           SE_HIGH_EGRESS_PROC_LATENCY, SE_ARP_RATE_LIMIT_DROP, SE_ND_RATE_LIMIT_DROP,
           SE_CLF_SERVER_DOWN, SE_CLF_SERVER_UP, SE_CLF_POOL_DOWN, SE_CLF_POOL_UP,
           DEBUG_MODE_ON, DEBUG_MODE_OFF, QAT_SERVICE_OPER_DOWN, SE_RUNNING_IN_PCAP_MODE,
-          CONFIG_CREATE, CONFIG_UPDATE, CONFIG_DELETE, USER_LOGIN, USER_LOGOUT, CONFIG_ACTION,
-          CONFIG_INTERNAL_CREATE, CONFIG_INTERNAL_UPDATE, USER_PASSWORD_CHANGE_REQUEST,
-          USER_AUTHORIZED_BY_RULE, USER_NOT_AUTHORIZED_BY_ANY_RULE, CONFIG_SE_GRP_FLAVOR_UPDATE,
-          API_VERSION_DEPRECATED, DNS_QUERY_ERROR, ASYNC_PATCH_STATUS, MERGED_ASYNC_PATCH_STATUS,
-          CONFIG_EXPORT, TECHSUPPORT_COLLECTION_STARTED, TECHSUPPORT_COLLECTION_ONGOING,
-          TECHSUPPORT_COLLECTION_SUCCESS, TECHSUPPORT_COLLECTION_SUCCESS_WITH_ERROR,
+          SE_OLD_HW_NO_SW_ACCELERATION, CONFIG_CREATE, CONFIG_UPDATE, CONFIG_DELETE,
+          USER_LOGIN, USER_LOGOUT, CONFIG_ACTION, CONFIG_INTERNAL_CREATE, CONFIG_INTERNAL_UPDATE,
+          USER_PASSWORD_CHANGE_REQUEST, USER_AUTHORIZED_BY_RULE, USER_NOT_AUTHORIZED_BY_ANY_RULE,
+          CONFIG_SE_GRP_FLAVOR_UPDATE, API_VERSION_DEPRECATED, DNS_QUERY_ERROR, ASYNC_PATCH_STATUS,
+          MERGED_ASYNC_PATCH_STATUS, CONFIG_EXPORT, TECHSUPPORT_COLLECTION_STARTED,
+          TECHSUPPORT_COLLECTION_ONGOING, TECHSUPPORT_COLLECTION_SUCCESS, TECHSUPPORT_COLLECTION_SUCCESS_WITH_ERROR,
           WARNING_EVENT, USER_PASSWORD_CHANGE_ATTEMPT, USER_PASSWORD_EXPIRE_ATTEMPT,
           SSL_CERT_EXPIRE, SSL_KEY_EXPORTED, SSL_CERT_RENEW, SSL_CERT_RENEW_FAILED,
           SSL_CERT_IGNORED, SSL_CERT_REVOKED, SSL_CERT_EXPIRED, CONTROLLER_NODE_JOINED,
@@ -103210,9 +103278,9 @@ definitions:
           SYSTEM_LIMIT_BEYOND_SUPPORTED_CONFIG, SYSTEM_LIMIT_WITHIN_SUPPORTED_CONFIG,
           SYSTEM_CONFIG_SYNC_FAILURE, SE_AUTOSCALER_ACTIONS_GENERATED, PASSWORD_ROTATION_COMPLETED,
           PASSWORD_ROTATION_FAILED, PASSWORD_ROTATION_BOTH_PASSWORDS_INVALID, NTP_WEAK_AUTH_ALGORITHM_CONFIGURED,
-          OPEN_API_SPEC_DELETE_CLEANUP_STARTED, OPEN_API_SPEC_DELETE_CLEANUP_COMPLETED.
-          Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
-          Cloud Services edition.
+          OPEN_API_SPEC_DELETE_CLEANUP_STARTED, OPEN_API_SPEC_DELETE_CLEANUP_COMPLETED,
+          PASSWORD_ROTATION_AUTH_FAILED. Allowed with any value in Enterprise, Essentials,
+          Basic, Enterprise with Cloud Services edition.
         type: string
       not_cond:
         description: ' Allowed with any value in Enterprise, Essentials, Basic, Enterprise
@@ -104646,6 +104714,12 @@ definitions:
         description: Comma-separated list of API policy labels that were executed
           for this request. Field introduced in 32.1.4. Allowed with any value in
           Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+        type: string
+      matched_api_path:
+        description: Name of the ApiPath object that matched this request. Unset when
+          no ApiPolicy endpoint matched. Field introduced in 32.1.6. Allowed with
+          any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
+          edition.
         type: string
       omitted_api_violations:
         description: Number of API violations that were not logged due to space constraints.
@@ -107802,10 +107876,10 @@ definitions:
     properties:
       app_signature_sync_interval:
         description: Application Signature db sync interval in minutes. Allowed values
-          are 1440-10080. Field introduced in 20.1.4. Unit is MIN. Allowed with any
+          are 60-10080. Field introduced in 20.1.4. Unit is MIN. Allowed with any
           value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
         type: integer
-        default: 1440
+        default: 60
         format: uint32
   AppSignatureEventData:
     type: object
@@ -122634,8 +122708,8 @@ definitions:
         description: Maximum number of POST /api/eventmanager/generateevent requests
           allowed per minute, across all event_id values. A value of 0 blocks all
           requests to this API. Allowed values are 1-1000. Special values are 0- blocks
-          all requests. Field introduced in 32.1.4. Allowed with any value in Enterprise,
-          Essentials, Basic, Enterprise with Cloud Services edition.
+          all requests. Field introduced in 32.1.3, 32.2.1. Allowed with any value
+          in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
         type: integer
         default: 60
         format: uint32
@@ -124986,8 +125060,9 @@ definitions:
           AUTHSERVER_DEBUG, APISERVER_DEBUG, GSLBPORTAL_DEBUG, ANALYTICS_ENGINE_LOGRECEIVER_DEBUG,
           CLUSTIFY_DEBUG, IPGEOLOCATIONSERVER_DEBUG, SYSTEM_HEALTH_AGENT_DEBUG, SYSTEM_HEALTH_SERVICE_DEBUG,
           TECH_SUPPORT_HANDLER_DEBUG, SE_AUTOSCALER_DEBUG, REPORTING_SERVER_DEBUG,
-          OPERSTATUS_STREAMER_DEBUG, SECURITY_MGR_API_DEBUG. Allowed with any value
-          in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.'
+          OPERSTATUS_STREAMER_DEBUG, SECURITY_MGR_API_DEBUG, SNMPAGENT_DEBUG. Allowed
+          with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
+          edition.'
         type: string
       tenant_ref:
         description: ' It is a reference to an object of type Tenant. Allowed with
@@ -125117,8 +125192,9 @@ definitions:
           AUTHSERVER_DEBUG, APISERVER_DEBUG, GSLBPORTAL_DEBUG, ANALYTICS_ENGINE_LOGRECEIVER_DEBUG,
           CLUSTIFY_DEBUG, IPGEOLOCATIONSERVER_DEBUG, SYSTEM_HEALTH_AGENT_DEBUG, SYSTEM_HEALTH_SERVICE_DEBUG,
           TECH_SUPPORT_HANDLER_DEBUG, SE_AUTOSCALER_DEBUG, REPORTING_SERVER_DEBUG,
-          OPERSTATUS_STREAMER_DEBUG, SECURITY_MGR_API_DEBUG. Allowed with any value
-          in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.'
+          OPERSTATUS_STREAMER_DEBUG, SECURITY_MGR_API_DEBUG, SNMPAGENT_DEBUG. Allowed
+          with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
+          edition.'
         type: string
       vs_debug_filter:
         description: ' Allowed with any value in Enterprise, Essentials, Basic, Enterprise
@@ -125189,8 +125265,9 @@ definitions:
           AUTHSERVER_DEBUG, APISERVER_DEBUG, GSLBPORTAL_DEBUG, ANALYTICS_ENGINE_LOGRECEIVER_DEBUG,
           CLUSTIFY_DEBUG, IPGEOLOCATIONSERVER_DEBUG, SYSTEM_HEALTH_AGENT_DEBUG, SYSTEM_HEALTH_SERVICE_DEBUG,
           TECH_SUPPORT_HANDLER_DEBUG, SE_AUTOSCALER_DEBUG, REPORTING_SERVER_DEBUG,
-          OPERSTATUS_STREAMER_DEBUG, SECURITY_MGR_API_DEBUG. Allowed with any value
-          in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.'
+          OPERSTATUS_STREAMER_DEBUG, SECURITY_MGR_API_DEBUG, SNMPAGENT_DEBUG. Allowed
+          with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
+          edition.'
         type: string
       trace_level:
         description: ' Enum options - TRACE_LEVEL_DISABLED, TRACE_LEVEL_ERROR, TRACE_LEVEL_DEBUG,
@@ -130378,6 +130455,10 @@ definitions:
         description: ' Field introduced in 30.2.1. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.'
         $ref: '#/definitions/SeObjsyncPeerDownDetails'
+      se_old_hw_event_details:
+        description: ' Field introduced in 32.1.6. Allowed with any value in Enterprise,
+          Essentials, Basic, Enterprise with Cloud Services edition.'
+        $ref: '#/definitions/SeOldHwEventDetails'
       se_pcap_mode_event_details:
         description: ' Field introduced in 32.1.4. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.'
@@ -130527,7 +130608,7 @@ definitions:
         $ref: '#/definitions/SSLRevokedDetails'
       supervisor_se_group_free_license_details:
         description: Supervisor SE group free license capacity exhausted/available
-          details. Field introduced in 32.2.1. Allowed with any value in Enterprise,
+          details. Field introduced in 32.1.6. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.
         $ref: '#/definitions/SupervisorSeGroupFreeLicenseDetails'
       switchover_details:
@@ -130734,8 +130815,8 @@ definitions:
     properties:
       event_log:
         description: The event log to be generated via the API. Field introduced in
-          32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise
-          with Cloud Services edition.
+          32.1.3, 32.2.1. Allowed with any value in Enterprise, Essentials, Basic,
+          Enterprise with Cloud Services edition.
         $ref: '#/definitions/EventLog'
   EventGenParams:
     type: object
@@ -130804,12 +130885,12 @@ definitions:
           SE_HIGH_EGRESS_PROC_LATENCY, SE_ARP_RATE_LIMIT_DROP, SE_ND_RATE_LIMIT_DROP,
           SE_CLF_SERVER_DOWN, SE_CLF_SERVER_UP, SE_CLF_POOL_DOWN, SE_CLF_POOL_UP,
           DEBUG_MODE_ON, DEBUG_MODE_OFF, QAT_SERVICE_OPER_DOWN, SE_RUNNING_IN_PCAP_MODE,
-          CONFIG_CREATE, CONFIG_UPDATE, CONFIG_DELETE, USER_LOGIN, USER_LOGOUT, CONFIG_ACTION,
-          CONFIG_INTERNAL_CREATE, CONFIG_INTERNAL_UPDATE, USER_PASSWORD_CHANGE_REQUEST,
-          USER_AUTHORIZED_BY_RULE, USER_NOT_AUTHORIZED_BY_ANY_RULE, CONFIG_SE_GRP_FLAVOR_UPDATE,
-          API_VERSION_DEPRECATED, DNS_QUERY_ERROR, ASYNC_PATCH_STATUS, MERGED_ASYNC_PATCH_STATUS,
-          CONFIG_EXPORT, TECHSUPPORT_COLLECTION_STARTED, TECHSUPPORT_COLLECTION_ONGOING,
-          TECHSUPPORT_COLLECTION_SUCCESS, TECHSUPPORT_COLLECTION_SUCCESS_WITH_ERROR,
+          SE_OLD_HW_NO_SW_ACCELERATION, CONFIG_CREATE, CONFIG_UPDATE, CONFIG_DELETE,
+          USER_LOGIN, USER_LOGOUT, CONFIG_ACTION, CONFIG_INTERNAL_CREATE, CONFIG_INTERNAL_UPDATE,
+          USER_PASSWORD_CHANGE_REQUEST, USER_AUTHORIZED_BY_RULE, USER_NOT_AUTHORIZED_BY_ANY_RULE,
+          CONFIG_SE_GRP_FLAVOR_UPDATE, API_VERSION_DEPRECATED, DNS_QUERY_ERROR, ASYNC_PATCH_STATUS,
+          MERGED_ASYNC_PATCH_STATUS, CONFIG_EXPORT, TECHSUPPORT_COLLECTION_STARTED,
+          TECHSUPPORT_COLLECTION_ONGOING, TECHSUPPORT_COLLECTION_SUCCESS, TECHSUPPORT_COLLECTION_SUCCESS_WITH_ERROR,
           WARNING_EVENT, USER_PASSWORD_CHANGE_ATTEMPT, USER_PASSWORD_EXPIRE_ATTEMPT,
           SSL_CERT_EXPIRE, SSL_KEY_EXPORTED, SSL_CERT_RENEW, SSL_CERT_RENEW_FAILED,
           SSL_CERT_IGNORED, SSL_CERT_REVOKED, SSL_CERT_EXPIRED, CONTROLLER_NODE_JOINED,
@@ -130971,9 +131052,9 @@ definitions:
           SYSTEM_LIMIT_BEYOND_SUPPORTED_CONFIG, SYSTEM_LIMIT_WITHIN_SUPPORTED_CONFIG,
           SYSTEM_CONFIG_SYNC_FAILURE, SE_AUTOSCALER_ACTIONS_GENERATED, PASSWORD_ROTATION_COMPLETED,
           PASSWORD_ROTATION_FAILED, PASSWORD_ROTATION_BOTH_PASSWORDS_INVALID, NTP_WEAK_AUTH_ALGORITHM_CONFIGURED,
-          OPEN_API_SPEC_DELETE_CLEANUP_STARTED, OPEN_API_SPEC_DELETE_CLEANUP_COMPLETED.
-          Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
-          Cloud Services edition.'
+          OPEN_API_SPEC_DELETE_CLEANUP_STARTED, OPEN_API_SPEC_DELETE_CLEANUP_COMPLETED,
+          PASSWORD_ROTATION_AUTH_FAILED. Allowed with any value in Enterprise, Essentials,
+          Basic, Enterprise with Cloud Services edition.'
         type: array
         items:
           type: string
@@ -131074,12 +131155,12 @@ definitions:
           SE_HIGH_EGRESS_PROC_LATENCY, SE_ARP_RATE_LIMIT_DROP, SE_ND_RATE_LIMIT_DROP,
           SE_CLF_SERVER_DOWN, SE_CLF_SERVER_UP, SE_CLF_POOL_DOWN, SE_CLF_POOL_UP,
           DEBUG_MODE_ON, DEBUG_MODE_OFF, QAT_SERVICE_OPER_DOWN, SE_RUNNING_IN_PCAP_MODE,
-          CONFIG_CREATE, CONFIG_UPDATE, CONFIG_DELETE, USER_LOGIN, USER_LOGOUT, CONFIG_ACTION,
-          CONFIG_INTERNAL_CREATE, CONFIG_INTERNAL_UPDATE, USER_PASSWORD_CHANGE_REQUEST,
-          USER_AUTHORIZED_BY_RULE, USER_NOT_AUTHORIZED_BY_ANY_RULE, CONFIG_SE_GRP_FLAVOR_UPDATE,
-          API_VERSION_DEPRECATED, DNS_QUERY_ERROR, ASYNC_PATCH_STATUS, MERGED_ASYNC_PATCH_STATUS,
-          CONFIG_EXPORT, TECHSUPPORT_COLLECTION_STARTED, TECHSUPPORT_COLLECTION_ONGOING,
-          TECHSUPPORT_COLLECTION_SUCCESS, TECHSUPPORT_COLLECTION_SUCCESS_WITH_ERROR,
+          SE_OLD_HW_NO_SW_ACCELERATION, CONFIG_CREATE, CONFIG_UPDATE, CONFIG_DELETE,
+          USER_LOGIN, USER_LOGOUT, CONFIG_ACTION, CONFIG_INTERNAL_CREATE, CONFIG_INTERNAL_UPDATE,
+          USER_PASSWORD_CHANGE_REQUEST, USER_AUTHORIZED_BY_RULE, USER_NOT_AUTHORIZED_BY_ANY_RULE,
+          CONFIG_SE_GRP_FLAVOR_UPDATE, API_VERSION_DEPRECATED, DNS_QUERY_ERROR, ASYNC_PATCH_STATUS,
+          MERGED_ASYNC_PATCH_STATUS, CONFIG_EXPORT, TECHSUPPORT_COLLECTION_STARTED,
+          TECHSUPPORT_COLLECTION_ONGOING, TECHSUPPORT_COLLECTION_SUCCESS, TECHSUPPORT_COLLECTION_SUCCESS_WITH_ERROR,
           WARNING_EVENT, USER_PASSWORD_CHANGE_ATTEMPT, USER_PASSWORD_EXPIRE_ATTEMPT,
           SSL_CERT_EXPIRE, SSL_KEY_EXPORTED, SSL_CERT_RENEW, SSL_CERT_RENEW_FAILED,
           SSL_CERT_IGNORED, SSL_CERT_REVOKED, SSL_CERT_EXPIRED, CONTROLLER_NODE_JOINED,
@@ -131241,9 +131322,9 @@ definitions:
           SYSTEM_LIMIT_BEYOND_SUPPORTED_CONFIG, SYSTEM_LIMIT_WITHIN_SUPPORTED_CONFIG,
           SYSTEM_CONFIG_SYNC_FAILURE, SE_AUTOSCALER_ACTIONS_GENERATED, PASSWORD_ROTATION_COMPLETED,
           PASSWORD_ROTATION_FAILED, PASSWORD_ROTATION_BOTH_PASSWORDS_INVALID, NTP_WEAK_AUTH_ALGORITHM_CONFIGURED,
-          OPEN_API_SPEC_DELETE_CLEANUP_STARTED, OPEN_API_SPEC_DELETE_CLEANUP_COMPLETED.
-          Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
-          Cloud Services edition.'
+          OPEN_API_SPEC_DELETE_CLEANUP_STARTED, OPEN_API_SPEC_DELETE_CLEANUP_COMPLETED,
+          PASSWORD_ROTATION_AUTH_FAILED. Allowed with any value in Enterprise, Essentials,
+          Basic, Enterprise with Cloud Services edition.'
         type: string
       event_pages:
         description: Pages in which event should come up. Allowed with any value in
@@ -132261,6 +132342,13 @@ definitions:
         type: integer
         default: 15
         format: uint32
+      monitor_protocol:
+        description: Protocol used by the gateway monitor to check gateway reachability.
+          Enum options - GATEWAY_MONITOR_ICMP, GATEWAY_MONITOR_ARP. Field introduced
+          in 32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise
+          with Cloud Services edition.
+        type: string
+        default: GATEWAY_MONITOR_ICMP
       subnet:
         description: Subnet providing reachability for Multi-hop Gateway. Field introduced
           in 18.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise
@@ -141506,6 +141594,13 @@ definitions:
         type: integer
         default: 15
         format: uint32
+      monitor_protocol:
+        description: Protocol used by the gateway monitor to check gateway reachability.
+          Enum options - GATEWAY_MONITOR_ICMP, GATEWAY_MONITOR_ARP. Field introduced
+          in 32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise
+          with Cloud Services edition.
+        type: string
+        default: GATEWAY_MONITOR_ICMP
   InUseInfo:
     type: object
     properties:
@@ -147189,6 +147284,21 @@ definitions:
   LicenseStatusApiResponse:
     type: object
     $ref: '#/definitions/LicenseStatus'
+  LicenseSummary:
+    type: object
+    properties:
+      licensed:
+        description: Whether the controller is licensed, i.e. Cloud Console, License
+          Hub or Legacy licensing is enabled. Field introduced in 32.1.6. Allowed
+          with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
+          edition.
+        type: boolean
+      licensing_type:
+        description: Licensing mechanism that is enabled. Enum options - LICENSING_TYPE_NONE,
+          LICENSING_TYPE_CLOUD_CONSOLE, LICENSING_TYPE_LICENSE_HUB, LICENSING_TYPE_LEGACY.
+          Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials,
+          Basic, Enterprise with Cloud Services edition.
+        type: string
   LicenseTenantUsageInfo:
     type: object
     properties:
@@ -152605,6 +152715,34 @@ definitions:
           datascript configured for MsgLB message framing. Field introduced in 32.1.5.
           Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
           Cloud Services edition.
+        type: integer
+        format: uint64
+      fwd_failures:
+        description: Failed attempts to forward a message  no server available, binding
+          setup failure, immediate backend connect failure, or datascript error. A
+          retried request can be counted more than once. Field introduced in 32.1.6.
+          Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
+          Cloud Services edition.
+        type: integer
+        format: uint64
+      partial_msg_drops:
+        description: Times received bytes were discarded unforwarded because the peer
+          closed mid-message or the datascript collect timeout expired. Field introduced
+          in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise
+          with Cloud Services edition.
+        type: integer
+        format: uint64
+      rsp_key_miss_drops:
+        description: Server responses discarded because their transaction key matched
+          no outstanding request. Field introduced in 32.1.6. Allowed with any value
+          in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+        type: integer
+        format: uint64
+      rsp_other_drops:
+        description: Server responses discarded for a reason other than a key mismatch  no
+          request binding, request not forwarded, or client already closed. Field
+          introduced in 32.1.6. Allowed with any value in Enterprise, Essentials,
+          Basic, Enterprise with Cloud Services edition.
         type: integer
         format: uint64
       total_bytes:
@@ -159949,10 +160087,32 @@ definitions:
           Cloud Services edition.
         type: integer
         format: uint64
+      msg_lb_fwd_failures:
+        description: Failed attempts to forward a request after this pool was selected  no
+          server available, binding setup failure, or immediate backend connect failure.
+          A retried request can be counted more than once. Field introduced in 32.1.6.
+          Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
+          Cloud Services edition.
+        type: integer
+        format: uint64
       msg_lb_orphan_count:
         description: In-flight bindings orphaned when the client connection closed
           before a response arrived. Field introduced in 32.1.5. Allowed with any
           value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+        type: integer
+        format: uint64
+      msg_lb_rsp_key_miss_drops:
+        description: Responses from this pool's servers discarded because their transaction
+          key matched no outstanding request. Field introduced in 32.1.6. Allowed
+          with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
+          edition.
+        type: integer
+        format: uint64
+      msg_lb_rsp_other_drops:
+        description: Responses from this pool's servers discarded for a reason other
+          than a key mismatch  no request binding, request not forwarded, or client
+          already closed. Field introduced in 32.1.6. Allowed with any value in Enterprise,
+          Essentials, Basic, Enterprise with Cloud Services edition.
         type: integer
         format: uint64
       msg_lb_timeout_count:
@@ -162811,12 +162971,6 @@ definitions:
         type: integer
         default: 1
         format: uint32
-      remote_controller:
-        description: Remote controller request to enable report generation for remote
-          controller. If enabled, the report generation will be done for the remote
-          controller. Field introduced in 32.1.1. Allowed with any value in Enterprise,
-          Essentials, Basic, Enterprise with Cloud Services edition.
-        $ref: '#/definitions/RemoteController'
       url:
         description: url
         readOnly: true
@@ -178476,6 +178630,24 @@ definitions:
           any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
           edition.
         type: string
+  SeOldHwEventDetails:
+    type: object
+    properties:
+      description:
+        description: Description of the event. Field introduced in 32.1.6. Allowed
+          with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
+          edition.
+        type: string
+      se_name:
+        description: Name of the SE, reporting this event. Field introduced in 32.1.6.
+          Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
+          Cloud Services edition.
+        type: string
+      se_ref:
+        description: UUID of the SE, reporting this event. It is a reference to an
+          object of type ServiceEngine. Field introduced in 32.1.6. Allowed with any
+          value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+        type: string
   SePcapModeEventDetails:
     type: object
     properties:
@@ -186544,7 +186716,7 @@ definitions:
           DNS for FQDN-based UDP log streaming endpoints. Prevents streaming to stale
           IPs when DNS records change. Only applies when the streaming endpoint is
           configured as an FQDN, not a literal IP. Allowed values are 60-86400. Field
-          introduced in 32.1.3. Unit is SEC. Allowed with any value in Enterprise,
+          introduced in 31.2.3, 32.1.3. Unit is SEC. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.
         type: integer
         default: 900
@@ -186554,9 +186726,9 @@ definitions:
           Re-resolution also happens on the time interval (log_agent_udp_fqdn_resolve_interval);
           whichever trigger fires first wins, with log count checked before time.
           Only applies when the streaming endpoint is configured as an FQDN, not a
-          literal IP. Allowed values are 100-100000. Field introduced in 32.1.3. Allowed
-          with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
-          edition.
+          literal IP. Allowed values are 100-100000. Field introduced in 31.2.3, 32.1.3.
+          Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
+          Cloud Services edition.
         type: integer
         default: 5000
         format: uint32
@@ -186697,7 +186869,9 @@ definitions:
         format: uint32
       max_vs_per_se:
         description: Maximum number of Virtual Services that can be placed on a single
-          Service Engine. Allowed values are 1-1000. Allowed with any value in Enterprise,
+          Service Engine. SNI / EVH child and shared VIP Virtual Services when placed
+          on a Service Engine due to networking constraints might lead to this limit
+          being exceeded. Allowed values are 1-1000. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.
         type: integer
         default: 10
@@ -187584,7 +187758,7 @@ definitions:
       supervisor_group:
         description: Indicates that this Service Engine Group is reserved for exclusive
           use by the Supervisor in VCF environment. This is a read-only field for
-          external user. Field introduced in 32.2.1. Allowed with any value in Enterprise,
+          external user. Field introduced in 32.1.6. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.
         type: boolean
       tenant_ref:
@@ -190711,6 +190885,12 @@ definitions:
         type: array
         items:
           type: string
+      license_token_hash:
+        description: Hex encoded SHA-256 hash of license_string. Set only for CLS
+          licenses. Field introduced in 32.1.6. Allowed with any value in Enterprise,
+          Essentials, Basic, Enterprise with Cloud Services edition.
+        readOnly: true
+        type: string
       license_type:
         description: ' Allowed with any value in Enterprise, Essentials, Basic, Enterprise
           with Cloud Services edition.'
@@ -193274,23 +193454,23 @@ definitions:
     properties:
       free_su_limit:
         description: Free service unit allowance for the supervisor SE group. Field
-          introduced in 32.2.1. Allowed with any value in Enterprise, Essentials,
+          introduced in 32.1.6. Allowed with any value in Enterprise, Essentials,
           Basic, Enterprise with Cloud Services edition.
         type: number
         format: double
       se_group_name:
-        description: Name of the supervisor SE group. Field introduced in 32.2.1.
+        description: Name of the supervisor SE group. Field introduced in 32.1.6.
           Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
           Cloud Services edition.
         type: string
       se_group_uuid:
-        description: UUID of the supervisor SE group. Field introduced in 32.2.1.
+        description: UUID of the supervisor SE group. Field introduced in 32.1.6.
           Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
           Cloud Services edition.
         type: string
       service_units_used:
         description: Service units currently consumed and reserved by the supervisor
-          SE group. Field introduced in 32.2.1. Allowed with any value in Enterprise,
+          SE group. Field introduced in 32.1.6. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.
         type: number
         format: double
@@ -197416,6 +197596,14 @@ definitions:
     required:
     - tier1_lr_id
     properties:
+      attrs:
+        description: Generic key/value attributes for storing extra information about
+          the Tier1 segment configuration. Field introduced in 32.2.1. Allowed with
+          any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services
+          edition.
+        type: array
+        items:
+          $ref: '#/definitions/KeyValue'
       locale_service:
         description: Locale-services configuration, holds T1 edge-cluster information.
           When VirtualService is enabled with preserve client IP, ServiceInsertion
