@@ -58,6 +58,10 @@ type SingleLicense struct {
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	LicenseTier []string `json:"license_tier,omitempty"`
 
+	// Hex encoded SHA-256 hash of license_string. Set only for CLS licenses. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	// Read Only: true
+	LicenseTokenHash *string `json:"license_token_hash,omitempty"`
+
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	LicenseType *string `json:"license_type,omitempty"`
 
