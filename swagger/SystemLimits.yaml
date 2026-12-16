@@ -439,6 +439,10 @@ definitions:
                 description: "System-wide maximum number of records allowed in a GeoDB database (SystemGeoDB and GslbGeoDB). Field introduced in 32.1.4. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 type: integer
                 format: int32
+            num_ip_reputation_records:
+                description: "System-wide maximum number of lines allowed in an IP reputation file (FileObject of type IP_REPUTATION or IP_REPUTATION_IPV6). Field introduced in 32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: integer
+                format: int32
             num_pool_rt_metrics:
                 description: "Maximum number of pools with realtime metrics enabled. Field introduced in 31.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 type: integer
