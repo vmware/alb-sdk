@@ -39,6 +39,9 @@ public class ControllerSizingLimits  {
     @JsonProperty("num_geodb_records")
     private Integer numGeodbRecords;
 
+    @JsonProperty("num_ip_reputation_records")
+    private Integer numIpReputationRecords;
+
     @JsonProperty("num_pool_rt_metrics")
     private Integer numPoolRtMetrics;
 
@@ -230,6 +233,30 @@ public class ControllerSizingLimits  {
      */
     public void setNumGeodbRecords(Integer  numGeodbRecords) {
         this.numGeodbRecords = numGeodbRecords;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * System-wide maximum number of lines allowed in an ip reputation file (fileobject of type ip_reputation or ip_reputation_ipv6).
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return numIpReputationRecords
+     */
+    public Integer getNumIpReputationRecords() {
+        return numIpReputationRecords;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * System-wide maximum number of lines allowed in an ip reputation file (fileobject of type ip_reputation or ip_reputation_ipv6).
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param numIpReputationRecords set the numIpReputationRecords.
+     */
+    public void setNumIpReputationRecords(Integer  numIpReputationRecords) {
+        this.numIpReputationRecords = numIpReputationRecords;
     }
 
     /**
@@ -497,6 +524,7 @@ public class ControllerSizingLimits  {
   Objects.equals(this.numVirtualservicesRtmetricsWaf, objControllerSizingLimits.numVirtualservicesRtmetricsWaf)&&
   Objects.equals(this.apiLimits, objControllerSizingLimits.apiLimits)&&
   Objects.equals(this.numGeodbRecords, objControllerSizingLimits.numGeodbRecords)&&
+  Objects.equals(this.numIpReputationRecords, objControllerSizingLimits.numIpReputationRecords)&&
   Objects.equals(this.controllerSizingCloudLimits, objControllerSizingLimits.controllerSizingCloudLimits);
     }
 
@@ -510,6 +538,7 @@ public class ControllerSizingLimits  {
                         sb.append("    numClouds: ").append(toIndentedString(numClouds)).append("\n");
                         sb.append("    numEastWestVirtualservices: ").append(toIndentedString(numEastWestVirtualservices)).append("\n");
                         sb.append("    numGeodbRecords: ").append(toIndentedString(numGeodbRecords)).append("\n");
+                        sb.append("    numIpReputationRecords: ").append(toIndentedString(numIpReputationRecords)).append("\n");
                         sb.append("    numPoolRtMetrics: ").append(toIndentedString(numPoolRtMetrics)).append("\n");
                         sb.append("    numSeRtMetrics: ").append(toIndentedString(numSeRtMetrics)).append("\n");
                         sb.append("    numServers: ").append(toIndentedString(numServers)).append("\n");
