@@ -15123,58 +15123,6 @@ paths:
         '404':
           description: object not found
   /cloud/{uuid}/gc:
-    patch:
-      tags:
-      - Cloud
-      description: Patch method to get the specific cloud object using cloud/{uuid}/gc/
-      operationId: PATCH /cloud/{uuid}/gc/
-      consumes:
-      - application/json
-      produces:
-      - application/json
-      parameters:
-      - in: header
-        name: X-Avi-Tenant
-        type: string
-        required: false
-        description: Avi Tenant Header
-      - name: X-Avi-Tenant-UUID
-        in: header
-        type: string
-        required: false
-        description: Avi Tenant Header UUID
-      - name: X-CSRFToken
-        in: header
-        type: string
-        required: false
-        description: Avi Controller may send back CSRF token in the response cookies.
-          The caller should update the request headers with this token else controller
-          will reject requests.
-      - name: X-Avi-Version
-        in: header
-        type: string
-        required: true
-        description: The caller is required to set Avi Version Header to the expected
-          version of configuration. The response from the controller will provide
-          and accept data according to the specified version. The controller will
-          reject POST and PUT requests where the data is not compatible with the specified
-          version.
-      - in: path
-        name: uuid
-        description: UUID of the object to fetch
-        required: true
-        type: string
-      security:
-      - basicAuth: []
-      responses:
-        '200':
-          description: OK
-          schema:
-            type: string
-        '401':
-          description: log in failed
-        '404':
-          description: object not found
     put:
       tags:
       - Cloud
@@ -15219,6 +15167,58 @@ paths:
           type: object
           additionalProperties:
             type: string
+      - in: path
+        name: uuid
+        description: UUID of the object to fetch
+        required: true
+        type: string
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: string
+        '401':
+          description: log in failed
+        '404':
+          description: object not found
+    patch:
+      tags:
+      - Cloud
+      description: Patch method to get the specific cloud object using cloud/{uuid}/gc/
+      operationId: PATCH /cloud/{uuid}/gc/
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      parameters:
+      - in: header
+        name: X-Avi-Tenant
+        type: string
+        required: false
+        description: Avi Tenant Header
+      - name: X-Avi-Tenant-UUID
+        in: header
+        type: string
+        required: false
+        description: Avi Tenant Header UUID
+      - name: X-CSRFToken
+        in: header
+        type: string
+        required: false
+        description: Avi Controller may send back CSRF token in the response cookies.
+          The caller should update the request headers with this token else controller
+          will reject requests.
+      - name: X-Avi-Version
+        in: header
+        type: string
+        required: true
+        description: The caller is required to set Avi Version Header to the expected
+          version of configuration. The response from the controller will provide
+          and accept data according to the specified version. The controller will
+          reject POST and PUT requests where the data is not compatible with the specified
+          version.
       - in: path
         name: uuid
         description: UUID of the object to fetch
@@ -115374,6 +115374,13 @@ definitions:
         description: Name of the PKI Profile. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.
         type: string
+      pki_profile_ref:
+        description: Reference to the PKI Profile containing CA certificates used
+          by the certificate renewal control script. If no value is passed, the system
+          trust store is passed to the script. It is a reference to an object of type
+          PKIProfile. Field introduced in 32.1.6. Allowed with any value in Enterprise,
+          Essentials, Basic, Enterprise with Cloud Services edition.
+        type: string
       run_script_ref:
         description: Alert script config object for certificate management profile.
           It is a reference to an object of type AlertScriptConfig. Field introduced
@@ -191592,6 +191599,16 @@ definitions:
           Cloud Services edition.
         readOnly: true
         $ref: '#/definitions/OCSPResponseInfo'
+      reuse_existing_key:
+        description: Controls private key handling when the certificate is renewed
+          through its certificate management profile. If true, the existing private
+          key is reused. If false, a new key is generated on every renewal. For a
+          certificate bound to a hardware security module group, the new key is created
+          in the HSM under a new label, and the previous keys of the certificate are
+          deleted from the HSM after the renewal succeeds. Field introduced in 32.1.6.
+          Allowed with any value in Enterprise, Essentials, Basic, Enterprise with
+          Cloud Services edition.
+        type: boolean
       skip_auto_chain:
         description: When set to true, disables automatic CA certificate chain discovery
           based on issuer common name (CN). The user must explicitly specify the desired
