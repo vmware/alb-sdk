@@ -122039,6 +122039,11 @@
                         "$ref": "#/definitions/CRSDetails"
                     }
                 },
+                "crs_train": {
+                    "description": "Name of the CRS format of the updates that failed to install, which is CRS for the legacy format and CRS-N for the CRS train N. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
+                    "type": "string",
+                    "default": "CRS"
+                },
                 "message": {
                     "description": "Error message to be conveyed to controller UI. Field introduced in 20.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
                     "type": "string"
@@ -122054,6 +122059,11 @@
                     "items": {
                         "$ref": "#/definitions/CRSDetails"
                     }
+                },
+                "crs_train": {
+                    "description": "Name of the CRS format of the installed updates, which is CRS for the legacy format and CRS-N for the CRS train N. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
+                    "type": "string",
+                    "default": "CRS"
                 }
             }
         },
@@ -122109,6 +122119,11 @@
                     "items": {
                         "$ref": "#/definitions/CRSDetails"
                     }
+                },
+                "crs_train": {
+                    "description": "Name of the CRS format of the updates, which is CRS for the legacy format and CRS-N for the CRS train N. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
+                    "type": "string",
+                    "default": "CRS"
                 }
             }
         },
@@ -176546,7 +176561,7 @@
                     "type": "boolean"
                 },
                 "cpu_reserve": {
-                    "description": "Set CPU shares for Service Engine Virtual Machines to High. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
+                    "description": "Reserve CPU for Service Engine Virtual Machines. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
                     "type": "boolean"
                 },
                 "cpu_socket_affinity": {
