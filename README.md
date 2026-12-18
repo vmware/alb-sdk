@@ -12,8 +12,6 @@ and provides utilities to simplify integration with Avi Controller.
 - **[Avi Java API SDK](./java/)**: Avi SDK is a java API which will help to creates a session for AVI
  controller and perform the CRUD operations.
 - **[SNMP MIBs](./mibs/README.txt)**: MIBs that we can use for the SNMP communication.
-- **[Swagger UI Dist](./swagger/)**: This module, swagger-ui-dist, exposes Swagger-UI's entire dist folder 
-as a dependency-free npm module.
 
 # Installation and usage guide for above tools and utilities
 
@@ -24,8 +22,6 @@ as a dependency-free npm module.
 **[Avi Java API SDK](./java/README.md)**
 
 **[SNMP MIBs](./mibs/README.txt)**
-
-**[Swagger UI Dist](./swagger/README.md)**
 
 # How to contribute
 
