@@ -1039,7 +1039,7 @@
                     "type": "boolean"
                 },
                 "cpu_reserve": {
-                    "description": "Set CPU shares for Service Engine Virtual Machines to High. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
+                    "description": "Reserve CPU for Service Engine Virtual Machines. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
                     "type": "boolean"
                 },
                 "cpu_socket_affinity": {
