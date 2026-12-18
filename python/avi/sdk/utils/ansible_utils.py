@@ -129,6 +129,31 @@ def purge_optional_fields(obj, module):
     return obj
 
 
+def merge_with_existing(new_obj, existing_obj):
+    """
+    For a PUT: returns the object to send. It starts from the controller's
+    object and puts the playbook's values on top, at every level of nested
+    dicts, so everything the playbook leaves out keeps the controller's value.
+    - dict in the playbook and on the controller: merged key by key, the same way
+    - None in the playbook: the controller's value is kept
+    - anything else (string, number, bool, list): the playbook's value replaces
+      the controller's value. Lists are replaced as a whole, not item by item.
+    Neither argument is changed.
+    :param new_obj: object from the playbook
+    :param existing_obj: object from the controller
+    :return: merged object
+    """
+    merged = deepcopy(existing_obj)
+    for key, value in new_obj.items():
+        if value is None:
+            continue
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+            merged[key] = merge_with_existing(value, merged[key])
+        else:
+            merged[key] = deepcopy(value)
+    return merged
+
+
 def cleanup_absent_fields(obj):
     """
     cleans up any field that is marked as state: absent. It needs to be removed
@@ -176,10 +201,10 @@ RE_REF_MATCH = re.compile(r'^/api/[\w/]+\?name\=[\w*]+[^#<>]*$')
 
 # if HTTP ref match then strip out the #name
 # HTTP_REF_MATCH = re.compile('https://[\w.0-9:-]+/api/[\w/\?.#&-]*$')
-HTTP_REF_MATCH = re.compile(r'https://[\w.0-9:-]+/api/.+')
-HTTP_REF_MATCH_IPV6 = re.compile(r'https://[[\w.0-9:-]+]/api/.+')
-HTTP_REF_W_NAME_MATCH = re.compile(r'https://[\w.0-9:-]+/api/.*#.+')
-HTTP_REF_W_NAME_MATCH_IPV6 = re.compile(r'https://[[\w.0-9:-]+]/api/.*#.+')
+HTTP_REF_MATCH = re.compile(r'https://[\w.:-]+/api/.+')
+HTTP_REF_MATCH_IPV6 = re.compile(r'https://\[[\w.:-]+\]/api/.+')
+HTTP_REF_W_NAME_MATCH = re.compile(r'https://[\w.:-]+/api/.*#.+')
+HTTP_REF_W_NAME_MATCH_IPV6 = re.compile(r'https://\[[\w.:-]+\]/api/.*#.+')
 
 
 def ref_n_str_cmp(x, y):
@@ -232,11 +257,8 @@ def ref_n_str_cmp(x, y):
         y_uuid = parts[0]
         y_name = parts[1] if len(parts) > 1 else ''
         # is just string but y is a url so match either uuid or name
-    result = (x in (y, y_name, y_uuid))
-    if not result:
-        log.debug('x: %s y: %s y_name %s y_uuid %s',
-                  x, y, y_name, y_uuid)
-    return result
+    # The values being compared are not logged: they can be sensitive.
+    return x in (y, y_name, y_uuid)
 
 
 def avi_obj_cmp(x, y, sensitive_fields=None):
@@ -657,11 +679,9 @@ def avi_ansible_api(module, obj_type, sensitive_fields):
             obj_uuid = existing_obj['uuid']
             obj_path = '%s/%s' % (obj_type, obj_uuid)
         if avi_update_method == 'put':
-            # Merge with existing object to preserve unspecified fields
-            merged_obj = deepcopy(existing_obj)
-            for key, value in obj.items():
-                if value is not None:
-                    merged_obj[key] = value
+            # Merge with existing object to preserve unspecified fields,
+            # also inside sub-objects
+            merged_obj = merge_with_existing(obj, existing_obj)
 
             changed = not avi_obj_cmp(merged_obj, existing_obj, sensitive_fields)
             obj = cleanup_absent_fields(merged_obj)

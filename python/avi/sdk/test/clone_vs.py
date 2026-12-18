@@ -361,7 +361,6 @@ class AviClone:
                         object_type,
                         new_name,
                         tenant_uuid=self.otenant_uuid)
-                logger.debug('Forced unique name "%s"', new_name)
             else:
                 raise Exception('An object of type %s with '
                                 'name "%s" already exists'
@@ -446,9 +445,6 @@ class AviClone:
             # the new name to then be uniquified)
             new_name = old_name
 
-        logger.debug('Cloning %s "%s" to "%s"', object_type,
-                old_name, new_name)
-
         if not skip_uniqueness_check:
             new_name = self.get_new_name(object_type, new_name,
                                          force_unique_name)
@@ -473,8 +469,6 @@ class AviClone:
             # Try to create cloned object (possibly in a different tenant to
             # the source object)
 
-            logger.debug('Creating %s "%s"...', object_type, new_name)
-
             old_obj.pop('_clonevs_old_name')
 
             r = self.dest_api.post(object_type, old_obj,
@@ -487,7 +481,6 @@ class AviClone:
                                     if self.tenant else '', new_name,
                                     (' in tenant "%s"' % self.other_tenant)
                                     if self.other_tenant else '')]
-                logger.debug('Created %s "%s"', object_type, new_obj['url'])
 
                 if old_obj_url:
                     self.clone_track[old_obj_url] = new_obj['url']
@@ -497,8 +490,6 @@ class AviClone:
             exception_string = ('Unable to clone %s "%s" as "%s" (%d:%s)'
                                 % (object_type, old_name,
                                    new_name, r.status_code, r.text))
-            logger.debug(exception_string)
-            logger.debug(old_obj)
             raise Exception(exception_string)
 
         except Exception as ex:
@@ -1546,9 +1537,6 @@ class AviClone:
         parent_obj_name = (name or (parent_obj['name']
                                     if 'name' in parent_obj else ''))
 
-        logger.debug('Cloning forced refs%s',
-                     (' for %s' % parent_obj_name if parent_obj_name else ''))
-
         created_objs = []
         warnings = []
 
@@ -1561,7 +1549,6 @@ class AviClone:
                 referenced = ref_split[-1]
 
                 if referenced in pobj_attr:
-                    logger.debug('Processing %s', ref_str)
                     child_objs = pobj_attr[referenced]
 
                     is_list = isinstance(child_objs, list)
@@ -1614,9 +1601,6 @@ class AviClone:
         parent_obj_name = (name or (parent_obj['name']
                                     if 'name' in parent_obj else ''))
 
-        logger.debug('Cloning refs%s',
-                     (' for %s' % parent_obj_name if parent_obj_name else ''))
-
         created_objs = []
         warnings = []
 
@@ -1665,8 +1649,6 @@ class AviClone:
                                 r_obj_status = 404
 
                         if r_obj_status == 404:
-                            logger.debug('Referenced object not available in '
-                                         'target (%s)', r_obj_path)
                             # If not global, check for an object of the same
                             # name in the target tenant context
 
