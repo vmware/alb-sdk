@@ -24,6 +24,9 @@ public class CRSDeploymentSuccess  {
     @JsonProperty("crs_info")
     private List<CRSDetails> crsInfo;
 
+    @JsonProperty("crs_train")
+    private String crsTrain = "CRS";
+
 
     /**
      * This is the getter method this will return the attribute value.
@@ -65,6 +68,30 @@ public class CRSDeploymentSuccess  {
       return this;
     }
 
+    /**
+     * This is the getter method this will return the attribute value.
+     * Name of the crs format of the installed updates, which is crs for the legacy format and crs-n for the crs train n.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as "CRS".
+     * @return crsTrain
+     */
+    public String getCrsTrain() {
+        return crsTrain;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Name of the crs format of the installed updates, which is crs for the legacy format and crs-n for the crs train n.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as "CRS".
+     * @param crsTrain set the crsTrain.
+     */
+    public void setCrsTrain(String  crsTrain) {
+        this.crsTrain = crsTrain;
+    }
+
 
     @Override
     public boolean equals(java.lang.Object o) {
@@ -75,7 +102,8 @@ public class CRSDeploymentSuccess  {
           return false;
       }
       CRSDeploymentSuccess objCRSDeploymentSuccess = (CRSDeploymentSuccess) o;
-      return   Objects.equals(this.crsInfo, objCRSDeploymentSuccess.crsInfo);
+      return   Objects.equals(this.crsInfo, objCRSDeploymentSuccess.crsInfo)&&
+  Objects.equals(this.crsTrain, objCRSDeploymentSuccess.crsTrain);
     }
 
     @Override
@@ -83,6 +111,7 @@ public class CRSDeploymentSuccess  {
       StringBuilder sb = new StringBuilder();
       sb.append("class CRSDeploymentSuccess {\n");
                   sb.append("    crsInfo: ").append(toIndentedString(crsInfo)).append("\n");
+                        sb.append("    crsTrain: ").append(toIndentedString(crsTrain)).append("\n");
                   sb.append("}");
       return sb.toString();
     }
