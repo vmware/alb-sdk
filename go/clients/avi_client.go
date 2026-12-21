@@ -115,6 +115,7 @@ type AviClient struct {
 	LabelProfile                             *LabelProfileClient
 	LicenseLedgerDetails                     *LicenseLedgerDetailsClient
 	LicenseStatus                            *LicenseStatusClient
+	LicenseSummary                           *LicenseSummaryClient
 	LicenseUsageInfo                         *LicenseUsageInfoClient
 	LicensingActionResult                    *LicensingActionResultClient
 	LicensingSerialKeyRequest                *LicensingSerialKeyRequestClient
@@ -358,6 +359,7 @@ func NewAviClient(host string, username string, options ...func(*session.AviSess
 	aviClient.LabelProfile = NewLabelProfileClient(aviSession)
 	aviClient.LicenseLedgerDetails = NewLicenseLedgerDetailsClient(aviSession)
 	aviClient.LicenseStatus = NewLicenseStatusClient(aviSession)
+	aviClient.LicenseSummary = NewLicenseSummaryClient(aviSession)
 	aviClient.LicenseUsageInfo = NewLicenseUsageInfoClient(aviSession)
 	aviClient.LicensingActionResult = NewLicensingActionResultClient(aviSession)
 	aviClient.LicensingSerialKeyRequest = NewLicensingSerialKeyRequestClient(aviSession)
