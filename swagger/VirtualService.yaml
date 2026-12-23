@@ -15122,7 +15122,7 @@ definitions:
         type: object
         properties:
             ip:
-                description: "IP Address of the sideband server. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                description: "IP Address of the sideband server. A maximum of 4 sideband servers is supported. Maximum of 4 items allowed. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 type: array
                 items:
                     $ref: '#/definitions/IpAddr'
