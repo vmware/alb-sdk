@@ -8,7 +8,7 @@ package models
 // swagger:model SidebandProfile
 type SidebandProfile struct {
 
-	// IP Address of the sideband server. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	// IP Address of the sideband server. A maximum of 4 sideband servers is supported. Maximum of 4 items allowed. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	IP []*IPAddr `json:"ip,omitempty"`
 
 	// PKI profile used to verify the TLS certificate of the sideband server. Required when the sideband server presents a certificate signed by a private CA. It is a reference to an object of type PKIProfile. Field introduced in 32.1.4. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
