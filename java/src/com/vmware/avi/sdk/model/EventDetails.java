@@ -429,6 +429,21 @@ public class EventDetails  {
     @JsonProperty("oci_info")
     private OCISetup ociInfo;
 
+    @JsonProperty("oidc_bearer_auth_failed_details")
+    private OIDCBearerAuthFailedDetails oidcBearerAuthFailedDetails;
+
+    @JsonProperty("oidc_client_auth_rejected_details")
+    private OIDCClientAuthRejectedDetails oidcClientAuthRejectedDetails;
+
+    @JsonProperty("oidc_client_secret_details")
+    private OIDCClientSecretDetails oidcClientSecretDetails;
+
+    @JsonProperty("oidc_idp_unreachable_details")
+    private OIDCIdPUnreachableDetails oidcIdpUnreachableDetails;
+
+    @JsonProperty("oidc_session_terminated_details")
+    private OIDCSessionTerminatedDetails oidcSessionTerminatedDetails;
+
     @JsonProperty("os_api_ver_check_failure")
     private OpenStackApiVersionCheckFailure osApiVerCheckFailure;
 
@@ -3685,6 +3700,126 @@ public class EventDetails  {
 
     /**
      * This is the getter method this will return the attribute value.
+     * Details about bearer tokens of an oidc auth profile rejected in the last minute.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcBearerAuthFailedDetails
+     */
+    public OIDCBearerAuthFailedDetails getOidcBearerAuthFailedDetails() {
+        return oidcBearerAuthFailedDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about bearer tokens of an oidc auth profile rejected in the last minute.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcBearerAuthFailedDetails set the oidcBearerAuthFailedDetails.
+     */
+    public void setOidcBearerAuthFailedDetails(OIDCBearerAuthFailedDetails oidcBearerAuthFailedDetails) {
+        this.oidcBearerAuthFailedDetails = oidcBearerAuthFailedDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Details about an oidc idp rejecting the client id and secret or key that avi authenticates with.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcClientAuthRejectedDetails
+     */
+    public OIDCClientAuthRejectedDetails getOidcClientAuthRejectedDetails() {
+        return oidcClientAuthRejectedDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about an oidc idp rejecting the client id and secret or key that avi authenticates with.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcClientAuthRejectedDetails set the oidcClientAuthRejectedDetails.
+     */
+    public void setOidcClientAuthRejectedDetails(OIDCClientAuthRejectedDetails oidcClientAuthRejectedDetails) {
+        this.oidcClientAuthRejectedDetails = oidcClientAuthRejectedDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Details about the client secret lifecycle of an oidc client  rotation outcome or upcoming expiry.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcClientSecretDetails
+     */
+    public OIDCClientSecretDetails getOidcClientSecretDetails() {
+        return oidcClientSecretDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about the client secret lifecycle of an oidc client  rotation outcome or upcoming expiry.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcClientSecretDetails set the oidcClientSecretDetails.
+     */
+    public void setOidcClientSecretDetails(OIDCClientSecretDetails oidcClientSecretDetails) {
+        this.oidcClientSecretDetails = oidcClientSecretDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Details about a failed call to an oidc idp.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcIdpUnreachableDetails
+     */
+    public OIDCIdPUnreachableDetails getOidcIdpUnreachableDetails() {
+        return oidcIdpUnreachableDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about a failed call to an oidc idp.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcIdpUnreachableDetails set the oidcIdpUnreachableDetails.
+     */
+    public void setOidcIdpUnreachableDetails(OIDCIdPUnreachableDetails oidcIdpUnreachableDetails) {
+        this.oidcIdpUnreachableDetails = oidcIdpUnreachableDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Details about an oidc sso session ended by inline refresh.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcSessionTerminatedDetails
+     */
+    public OIDCSessionTerminatedDetails getOidcSessionTerminatedDetails() {
+        return oidcSessionTerminatedDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about an oidc sso session ended by inline refresh.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcSessionTerminatedDetails set the oidcSessionTerminatedDetails.
+     */
+    public void setOidcSessionTerminatedDetails(OIDCSessionTerminatedDetails oidcSessionTerminatedDetails) {
+        this.oidcSessionTerminatedDetails = oidcSessionTerminatedDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
      * Field introduced in 20.1.1.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
      * Default value when not specified in API or module is interpreted by Avi Controller as null.
@@ -6541,6 +6676,11 @@ public class EventDetails  {
   Objects.equals(this.sslRevokedDetails, objEventDetails.sslRevokedDetails)&&
   Objects.equals(this.sslExpiredDetails, objEventDetails.sslExpiredDetails)&&
   Objects.equals(this.samlMetadataFailedEvents, objEventDetails.samlMetadataFailedEvents)&&
+  Objects.equals(this.oidcSessionTerminatedDetails, objEventDetails.oidcSessionTerminatedDetails)&&
+  Objects.equals(this.oidcIdpUnreachableDetails, objEventDetails.oidcIdpUnreachableDetails)&&
+  Objects.equals(this.oidcClientAuthRejectedDetails, objEventDetails.oidcClientAuthRejectedDetails)&&
+  Objects.equals(this.oidcBearerAuthFailedDetails, objEventDetails.oidcBearerAuthFailedDetails)&&
+  Objects.equals(this.oidcClientSecretDetails, objEventDetails.oidcClientSecretDetails)&&
   Objects.equals(this.clusterNodeAddDetails, objEventDetails.clusterNodeAddDetails)&&
   Objects.equals(this.clusterNodeRemoveDetails, objEventDetails.clusterNodeRemoveDetails)&&
   Objects.equals(this.clusterServiceFailedDetails, objEventDetails.clusterServiceFailedDetails)&&
@@ -6833,6 +6973,11 @@ public class EventDetails  {
                         sb.append("    nwSubnetClashDetails: ").append(toIndentedString(nwSubnetClashDetails)).append("\n");
                         sb.append("    nwSummarizedDetails: ").append(toIndentedString(nwSummarizedDetails)).append("\n");
                         sb.append("    ociInfo: ").append(toIndentedString(ociInfo)).append("\n");
+                        sb.append("    oidcBearerAuthFailedDetails: ").append(toIndentedString(oidcBearerAuthFailedDetails)).append("\n");
+                        sb.append("    oidcClientAuthRejectedDetails: ").append(toIndentedString(oidcClientAuthRejectedDetails)).append("\n");
+                        sb.append("    oidcClientSecretDetails: ").append(toIndentedString(oidcClientSecretDetails)).append("\n");
+                        sb.append("    oidcIdpUnreachableDetails: ").append(toIndentedString(oidcIdpUnreachableDetails)).append("\n");
+                        sb.append("    oidcSessionTerminatedDetails: ").append(toIndentedString(oidcSessionTerminatedDetails)).append("\n");
                         sb.append("    osApiVerCheckFailure: ").append(toIndentedString(osApiVerCheckFailure)).append("\n");
                         sb.append("    osInfraDetails: ").append(toIndentedString(osInfraDetails)).append("\n");
                         sb.append("    osIpDetails: ").append(toIndentedString(osIpDetails)).append("\n");

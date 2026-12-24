@@ -54,11 +54,17 @@ public class OAuthProfile  {
     @JsonProperty("oauth_resp_buffer_sz")
     private Integer oauthRespBufferSz = 102400;
 
+    @JsonProperty("oidc_grant_types")
+    private List<String> oidcGrantTypes;
+
     @JsonProperty("pool_ref")
     private String poolRef;
 
     @JsonProperty("redirect_uri")
     private String redirectUri;
+
+    @JsonProperty("revocation_endpoint")
+    private String revocationEndpoint;
 
     @JsonProperty("tls_config")
     private TlsConfig tlsConfig;
@@ -66,8 +72,14 @@ public class OAuthProfile  {
     @JsonProperty("token_endpoint")
     private String tokenEndpoint;
 
+    @JsonProperty("use_system_proxy")
+    private Boolean useSystemProxy;
+
     @JsonProperty("userinfo_endpoint")
     private String userinfoEndpoint;
+
+    @JsonProperty("username_claim")
+    private String usernameClaim;
 
 
 
@@ -296,7 +308,7 @@ public class OAuthProfile  {
     /**
      * This is the getter method this will return the attribute value.
      * Type of oauth provider when using controller oauth as oauth profile type.
-     * Enum options - OAUTH_CSP, OAUTH_VCF.
+     * Enum options - OAUTH_CSP, OAUTH_VCF, OAUTH_OIDC.
      * Field introduced in 30.1.1.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
      * Default value when not specified in API or module is interpreted by Avi Controller as null.
@@ -309,7 +321,7 @@ public class OAuthProfile  {
     /**
      * This is the setter method to the attribute.
      * Type of oauth provider when using controller oauth as oauth profile type.
-     * Enum options - OAUTH_CSP, OAUTH_VCF.
+     * Enum options - OAUTH_CSP, OAUTH_VCF, OAUTH_OIDC.
      * Field introduced in 30.1.1.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
      * Default value when not specified in API or module is interpreted by Avi Controller as null.
@@ -345,6 +357,48 @@ public class OAuthProfile  {
      */
     public void setOauthRespBufferSz(Integer  oauthRespBufferSz) {
         this.oauthRespBufferSz = oauthRespBufferSz;
+    }
+    /**
+     * This is the getter method this will return the attribute value.
+     * Grants enabled for this oidc profile.
+     * Enum options - OIDC_AUTHORIZATION_CODE, OIDC_CLIENT_CREDENTIALS.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcGrantTypes
+     */
+    public List<String> getOidcGrantTypes() {
+        return oidcGrantTypes;
+    }
+
+    /**
+     * This is the setter method. this will set the oidcGrantTypes
+     * Grants enabled for this oidc profile.
+     * Enum options - OIDC_AUTHORIZATION_CODE, OIDC_CLIENT_CREDENTIALS.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcGrantTypes
+     */
+    public void setOidcGrantTypes(List<String>  oidcGrantTypes) {
+        this.oidcGrantTypes = oidcGrantTypes;
+    }
+
+    /**
+     * This is the setter method this will set the oidcGrantTypes
+     * Grants enabled for this oidc profile.
+     * Enum options - OIDC_AUTHORIZATION_CODE, OIDC_CLIENT_CREDENTIALS.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcGrantTypes
+     */
+    public OAuthProfile addOidcGrantTypesItem(String oidcGrantTypesItem) {
+      if (this.oidcGrantTypes == null) {
+        this.oidcGrantTypes = new ArrayList<String>();
+      }
+      this.oidcGrantTypes.add(oidcGrantTypesItem);
+      return this;
     }
 
     /**
@@ -399,6 +453,32 @@ public class OAuthProfile  {
 
     /**
      * This is the getter method this will return the attribute value.
+     * Idp endpoint to revoke refresh tokens when a session ends.
+     * If empty, read from <issuer>/.well-known/openid-configuration.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return revocationEndpoint
+     */
+    public String getRevocationEndpoint() {
+        return revocationEndpoint;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Idp endpoint to revoke refresh tokens when a session ends.
+     * If empty, read from <issuer>/.well-known/openid-configuration.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param revocationEndpoint set the revocationEndpoint.
+     */
+    public void setRevocationEndpoint(String  revocationEndpoint) {
+        this.revocationEndpoint = revocationEndpoint;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
      * Tls configuration for outbound jwks connections during oauth token validation.
      * Field introduced in 32.1.4.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
@@ -447,6 +527,32 @@ public class OAuthProfile  {
 
     /**
      * This is the getter method this will return the attribute value.
+     * Route idp calls through the proxy in systemconfiguration.proxy_configuration.
+     * Only connect is supported.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return useSystemProxy
+     */
+    public Boolean getUseSystemProxy() {
+        return useSystemProxy;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Route idp calls through the proxy in systemconfiguration.proxy_configuration.
+     * Only connect is supported.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param useSystemProxy set the useSystemProxy.
+     */
+    public void setUseSystemProxy(Boolean  useSystemProxy) {
+        this.useSystemProxy = useSystemProxy;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
      * Url of the userinfo endpoint.
      * Field introduced in 21.1.3.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
@@ -467,6 +573,30 @@ public class OAuthProfile  {
      */
     public void setUserinfoEndpoint(String  userinfoEndpoint) {
         this.userinfoEndpoint = userinfoEndpoint;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Claim key or dotted path for the username.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return usernameClaim
+     */
+    public String getUsernameClaim() {
+        return usernameClaim;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Claim key or dotted path for the username.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param usernameClaim set the usernameClaim.
+     */
+    public void setUsernameClaim(String  usernameClaim) {
+        this.usernameClaim = usernameClaim;
     }
 
 
@@ -494,7 +624,11 @@ public class OAuthProfile  {
   Objects.equals(this.oauthControllerSettings, objOAuthProfile.oauthControllerSettings)&&
   Objects.equals(this.oauthProvider, objOAuthProfile.oauthProvider)&&
   Objects.equals(this.audience, objOAuthProfile.audience)&&
-  Objects.equals(this.tlsConfig, objOAuthProfile.tlsConfig);
+  Objects.equals(this.tlsConfig, objOAuthProfile.tlsConfig)&&
+  Objects.equals(this.oidcGrantTypes, objOAuthProfile.oidcGrantTypes)&&
+  Objects.equals(this.usernameClaim, objOAuthProfile.usernameClaim)&&
+  Objects.equals(this.useSystemProxy, objOAuthProfile.useSystemProxy)&&
+  Objects.equals(this.revocationEndpoint, objOAuthProfile.revocationEndpoint);
     }
 
     @Override
@@ -512,11 +646,15 @@ public class OAuthProfile  {
                         sb.append("    oauthProfileType: ").append(toIndentedString(oauthProfileType)).append("\n");
                         sb.append("    oauthProvider: ").append(toIndentedString(oauthProvider)).append("\n");
                         sb.append("    oauthRespBufferSz: ").append(toIndentedString(oauthRespBufferSz)).append("\n");
+                        sb.append("    oidcGrantTypes: ").append(toIndentedString(oidcGrantTypes)).append("\n");
                         sb.append("    poolRef: ").append(toIndentedString(poolRef)).append("\n");
                         sb.append("    redirectUri: ").append(toIndentedString(redirectUri)).append("\n");
+                        sb.append("    revocationEndpoint: ").append(toIndentedString(revocationEndpoint)).append("\n");
                         sb.append("    tlsConfig: ").append(toIndentedString(tlsConfig)).append("\n");
                         sb.append("    tokenEndpoint: ").append(toIndentedString(tokenEndpoint)).append("\n");
+                        sb.append("    useSystemProxy: ").append(toIndentedString(useSystemProxy)).append("\n");
                         sb.append("    userinfoEndpoint: ").append(toIndentedString(userinfoEndpoint)).append("\n");
+                        sb.append("    usernameClaim: ").append(toIndentedString(usernameClaim)).append("\n");
                   sb.append("}");
       return sb.toString();
     }
