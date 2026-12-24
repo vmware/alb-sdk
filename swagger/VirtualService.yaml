@@ -10401,20 +10401,39 @@ definitions:
         required:
             -   client_id
         properties:
+            client_assertion:
+                description: "Signing key settings for OIDC_CLIENT_AUTH_PRIVATE_KEY_JWT. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                $ref: '#/definitions/OIDCClientAssertion'
             client_id:
                 description: "Application specific identifier. Field introduced in 21.1.3. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 type: string
             client_secret:
                 description: "Application specific identifier secret. Field introduced in 21.1.3. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 type: string
+            client_secret_expires_at:
+                description: "Client secret expiry in seconds since epoch as defined in RFC 7591, set by the operator or read through registration_client_endpoint. Absent = unknown. OIDC only. Field introduced in 32.1.6. Unit is SEC. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: integer
+                format: uint64
             oidc_config:
                 description: "OpenID Connect specific configuration. Field introduced in 21.1.3. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 $ref: '#/definitions/OIDCConfig'
+            registration_access_token:
+                description: "RFC 7592 registration access token for registration_client_endpoint. OIDC only. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: string
+            registration_client_endpoint:
+                description: "RFC 7592 client configuration endpoint over https. Used to read the client secret expiry and, with secret_rotation, to renew client_secret. OIDC only. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: string
             scopes:
                 description: "Scope specified to give limited access to the app. Field introduced in 21.1.3. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 type: array
                 items:
                     type: string
+            secret_rotation:
+                description: "Automatic client secret rotation through registration_client_endpoint as defined in RFC 7592. Absent = disabled. OIDC only. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                $ref: '#/definitions/OIDCSecretRotation'
+            token_endpoint_auth_method:
+                description: "How this client authenticates to the IdP. OIDC only. Enum options - OIDC_CLIENT_AUTH_SECRET_BASIC, OIDC_CLIENT_AUTH_SECRET_POST, OIDC_CLIENT_AUTH_PRIVATE_KEY_JWT. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: string
     OAuthResourceServer:
         type: object
         required:
@@ -10482,6 +10501,16 @@ definitions:
             redirect_uri:
                 description: "Redirect URI specified in the request to Authorization Server. Field introduced in 21.1.3. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 type: string
+    OIDCClientAssertion:
+        type: object
+        properties:
+            audience:
+                description: "Value of the audience claim in the client assertion. Enum options - OIDC_CLIENT_ASSERTION_AUDIENCE_TOKEN_ENDPOINT, OIDC_CLIENT_ASSERTION_AUDIENCE_ISSUER. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: string
+                default: "OIDC_CLIENT_ASSERTION_AUDIENCE_ISSUER"
+            key_ref:
+                description: "Client certificate with an RSA key of 2048 bits or more, or an EC P-256 key. The key signs private_key_jwt assertions. It is a reference to an object of type SSLKeyAndCertificate. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: string
     OIDCConfig:
         type: object
         properties:
@@ -10498,6 +10527,18 @@ definitions:
             userinfo:
                 description: "Fetch profile information from Userinfo Endpoint. Field introduced in 21.1.3. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
                 type: boolean
+    OIDCSecretRotation:
+        type: object
+        properties:
+            max_secret_age_days:
+                description: "Also rotate when the client secret is older than this many days, or its age is unknown. 0 = rotate by expiry only. Allowed values are 0-730. Special values are 0 - Expiry only. Field introduced in 32.1.6. Unit is DAYS. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: integer
+                format: uint32
+            rotate_before_expiry_days:
+                description: "Rotate when the client secret expires within this many days. Allowed values are 1-60. Field introduced in 32.1.6. Unit is DAYS. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition."
+                type: integer
+                default: 7
+                format: uint32
     OpaqueTokenValidationParams:
         type: object
         required:
