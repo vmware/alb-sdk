@@ -133,6 +133,7 @@ type AviClient struct {
 	NetworkService                           *NetworkServiceClient
 	NetworkSubnetList                        *NetworkSubnetListClient
 	NsxtSegmentRuntime                       *NsxtSegmentRuntimeClient
+	OAuth2ClientCredentials                  *OAuth2ClientCredentialsClient
 	ObjectGraphList                          *ObjectGraphListClient
 	PKIProfile                               *PKIProfileClient
 	PatchControllerParams                    *PatchControllerParamsClient
@@ -377,6 +378,7 @@ func NewAviClient(host string, username string, options ...func(*session.AviSess
 	aviClient.NetworkService = NewNetworkServiceClient(aviSession)
 	aviClient.NetworkSubnetList = NewNetworkSubnetListClient(aviSession)
 	aviClient.NsxtSegmentRuntime = NewNsxtSegmentRuntimeClient(aviSession)
+	aviClient.OAuth2ClientCredentials = NewOAuth2ClientCredentialsClient(aviSession)
 	aviClient.ObjectGraphList = NewObjectGraphListClient(aviSession)
 	aviClient.PKIProfile = NewPKIProfileClient(aviSession)
 	aviClient.PatchControllerParams = NewPatchControllerParamsClient(aviSession)
