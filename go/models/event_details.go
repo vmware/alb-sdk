@@ -416,6 +416,21 @@ type EventDetails struct {
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	OciInfo *OCISetup `json:"oci_info,omitempty"`
 
+	// Details about Bearer tokens of an OIDC Auth Profile rejected in the last minute. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcBearerAuthFailedDetails *OIDCBearerAuthFailedDetails `json:"oidc_bearer_auth_failed_details,omitempty"`
+
+	// Details about an OIDC IdP rejecting the client ID and secret or key that Avi authenticates with. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcClientAuthRejectedDetails *OIDCClientAuthRejectedDetails `json:"oidc_client_auth_rejected_details,omitempty"`
+
+	// Details about the client secret lifecycle of an OIDC client  rotation outcome or upcoming expiry. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcClientSecretDetails *OIDCClientSecretDetails `json:"oidc_client_secret_details,omitempty"`
+
+	// Details about a failed call to an OIDC IdP. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcIdpUnreachableDetails *OIDCIDPUnreachableDetails `json:"oidc_idp_unreachable_details,omitempty"`
+
+	// Details about an OIDC SSO session ended by inline refresh. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcSessionTerminatedDetails *OIDCSessionTerminatedDetails `json:"oidc_session_terminated_details,omitempty"`
+
 	//  Field introduced in 20.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	OsAPIVerCheckFailure *OpenStackAPIVersionCheckFailure `json:"os_api_ver_check_failure,omitempty"`
 
@@ -495,6 +510,9 @@ type EventDetails struct {
 	SeBgpPeerStateChangeDetails *SeBgpPeerStateChangeDetails `json:"se_bgp_peer_state_change_details,omitempty"`
 
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	SeClfDetails *SeClfEventDetails `json:"se_clf_details,omitempty"`
+
+	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	SeConfigSedatastoreDlFail *SeVsConfigSeDatastoreDownloadFailed `json:"se_config_sedatastore_dl_fail,omitempty"`
 
 	//  Field introduced in 22.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
@@ -565,6 +583,9 @@ type EventDetails struct {
 
 	//  Field introduced in 30.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	SeObjsyncPeerDownDetails *SeObjsyncPeerDownDetails `json:"se_objsync_peer_down_details,omitempty"`
+
+	//  Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	SeOldHwEventDetails *SeOldHwEventDetails `json:"se_old_hw_event_details,omitempty"`
 
 	//  Field introduced in 32.1.4. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	SePcapModeEventDetails *SePcapModeEventDetails `json:"se_pcap_mode_event_details,omitempty"`
@@ -673,6 +694,9 @@ type EventDetails struct {
 
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	SslRevokedDetails *SSLRevokedDetails `json:"ssl_revoked_details,omitempty"`
+
+	// Supervisor SE group free license capacity exhausted/available details. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	SupervisorSeGroupFreeLicenseDetails *SupervisorSeGroupFreeLicenseDetails `json:"supervisor_se_group_free_license_details,omitempty"`
 
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	SwitchoverDetails *SwitchoverEventDetails `json:"switchover_details,omitempty"`

@@ -111,7 +111,7 @@ type ServiceEngineGroup struct {
 	// Include shared memory for app learning in core file.Requires SE Reboot. Field introduced in 18.2.8, 20.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	CoreShmAppLearning *bool `json:"core_shm_app_learning,omitempty"`
 
-	// Set CPU shares for Service Engine Virtual Machines to High. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	// Reserve CPU for Service Engine Virtual Machines. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	CPUReserve *bool `json:"cpu_reserve,omitempty"`
 
 	// Allocate all the CPU cores for the Service Engine Virtual Machines  on the same CPU socket. Applicable only for vCenter Cloud. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
@@ -813,6 +813,9 @@ type ServiceEngineGroup struct {
 
 	// Number of SSL sessions that can be cached per VS. Field introduced in 21.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	SslSessCachePerVs *uint32 `json:"ssl_sess_cache_per_vs,omitempty"`
+
+	// Indicates that this Service Engine Group is reserved for exclusive use by the Supervisor in VCF environment. This is a read-only field for external user. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	SupervisorGroup *bool `json:"supervisor_group,omitempty"`
 
 	//  It is a reference to an object of type Tenant. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	TenantRef *string `json:"tenant_ref,omitempty"`
