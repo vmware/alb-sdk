@@ -429,6 +429,21 @@ public class EventDetails  {
     @JsonProperty("oci_info")
     private OCISetup ociInfo;
 
+    @JsonProperty("oidc_bearer_auth_failed_details")
+    private OIDCBearerAuthFailedDetails oidcBearerAuthFailedDetails;
+
+    @JsonProperty("oidc_client_auth_rejected_details")
+    private OIDCClientAuthRejectedDetails oidcClientAuthRejectedDetails;
+
+    @JsonProperty("oidc_client_secret_details")
+    private OIDCClientSecretDetails oidcClientSecretDetails;
+
+    @JsonProperty("oidc_idp_unreachable_details")
+    private OIDCIdPUnreachableDetails oidcIdpUnreachableDetails;
+
+    @JsonProperty("oidc_session_terminated_details")
+    private OIDCSessionTerminatedDetails oidcSessionTerminatedDetails;
+
     @JsonProperty("os_api_ver_check_failure")
     private OpenStackApiVersionCheckFailure osApiVerCheckFailure;
 
@@ -507,6 +522,9 @@ public class EventDetails  {
     @JsonProperty("se_bgp_peer_state_change_details")
     private SeBgpPeerStateChangeDetails seBgpPeerStateChangeDetails;
 
+    @JsonProperty("se_clf_details")
+    private SeClfEventDetails seClfDetails;
+
     @JsonProperty("se_config_sedatastore_dl_fail")
     private SeVsConfigSeDatastoreDownloadFailed seConfigSedatastoreDlFail;
 
@@ -578,6 +596,9 @@ public class EventDetails  {
 
     @JsonProperty("se_objsync_peer_down_details")
     private SeObjsyncPeerDownDetails seObjsyncPeerDownDetails;
+
+    @JsonProperty("se_old_hw_event_details")
+    private SeOldHwEventDetails seOldHwEventDetails;
 
     @JsonProperty("se_pcap_mode_event_details")
     private SePcapModeEventDetails sePcapModeEventDetails;
@@ -686,6 +707,9 @@ public class EventDetails  {
 
     @JsonProperty("ssl_revoked_details")
     private SSLRevokedDetails sslRevokedDetails;
+
+    @JsonProperty("supervisor_se_group_free_license_details")
+    private SupervisorSeGroupFreeLicenseDetails supervisorSeGroupFreeLicenseDetails;
 
     @JsonProperty("switchover_details")
     private SwitchoverEventDetails switchoverDetails;
@@ -3676,6 +3700,126 @@ public class EventDetails  {
 
     /**
      * This is the getter method this will return the attribute value.
+     * Details about bearer tokens of an oidc auth profile rejected in the last minute.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcBearerAuthFailedDetails
+     */
+    public OIDCBearerAuthFailedDetails getOidcBearerAuthFailedDetails() {
+        return oidcBearerAuthFailedDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about bearer tokens of an oidc auth profile rejected in the last minute.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcBearerAuthFailedDetails set the oidcBearerAuthFailedDetails.
+     */
+    public void setOidcBearerAuthFailedDetails(OIDCBearerAuthFailedDetails oidcBearerAuthFailedDetails) {
+        this.oidcBearerAuthFailedDetails = oidcBearerAuthFailedDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Details about an oidc idp rejecting the client id and secret or key that avi authenticates with.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcClientAuthRejectedDetails
+     */
+    public OIDCClientAuthRejectedDetails getOidcClientAuthRejectedDetails() {
+        return oidcClientAuthRejectedDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about an oidc idp rejecting the client id and secret or key that avi authenticates with.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcClientAuthRejectedDetails set the oidcClientAuthRejectedDetails.
+     */
+    public void setOidcClientAuthRejectedDetails(OIDCClientAuthRejectedDetails oidcClientAuthRejectedDetails) {
+        this.oidcClientAuthRejectedDetails = oidcClientAuthRejectedDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Details about the client secret lifecycle of an oidc client  rotation outcome or upcoming expiry.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcClientSecretDetails
+     */
+    public OIDCClientSecretDetails getOidcClientSecretDetails() {
+        return oidcClientSecretDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about the client secret lifecycle of an oidc client  rotation outcome or upcoming expiry.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcClientSecretDetails set the oidcClientSecretDetails.
+     */
+    public void setOidcClientSecretDetails(OIDCClientSecretDetails oidcClientSecretDetails) {
+        this.oidcClientSecretDetails = oidcClientSecretDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Details about a failed call to an oidc idp.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcIdpUnreachableDetails
+     */
+    public OIDCIdPUnreachableDetails getOidcIdpUnreachableDetails() {
+        return oidcIdpUnreachableDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about a failed call to an oidc idp.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcIdpUnreachableDetails set the oidcIdpUnreachableDetails.
+     */
+    public void setOidcIdpUnreachableDetails(OIDCIdPUnreachableDetails oidcIdpUnreachableDetails) {
+        this.oidcIdpUnreachableDetails = oidcIdpUnreachableDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Details about an oidc sso session ended by inline refresh.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oidcSessionTerminatedDetails
+     */
+    public OIDCSessionTerminatedDetails getOidcSessionTerminatedDetails() {
+        return oidcSessionTerminatedDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Details about an oidc sso session ended by inline refresh.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oidcSessionTerminatedDetails set the oidcSessionTerminatedDetails.
+     */
+    public void setOidcSessionTerminatedDetails(OIDCSessionTerminatedDetails oidcSessionTerminatedDetails) {
+        this.oidcSessionTerminatedDetails = oidcSessionTerminatedDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
      * Field introduced in 20.1.1.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
      * Default value when not specified in API or module is interpreted by Avi Controller as null.
@@ -4216,6 +4360,26 @@ public class EventDetails  {
      * This is the getter method this will return the attribute value.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
      * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return seClfDetails
+     */
+    public SeClfEventDetails getSeClfDetails() {
+        return seClfDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param seClfDetails set the seClfDetails.
+     */
+    public void setSeClfDetails(SeClfEventDetails seClfDetails) {
+        this.seClfDetails = seClfDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
      * @return seConfigSedatastoreDlFail
      */
     public SeVsConfigSeDatastoreDownloadFailed getSeConfigSedatastoreDlFail() {
@@ -4714,6 +4878,28 @@ public class EventDetails  {
      */
     public void setSeObjsyncPeerDownDetails(SeObjsyncPeerDownDetails seObjsyncPeerDownDetails) {
         this.seObjsyncPeerDownDetails = seObjsyncPeerDownDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return seOldHwEventDetails
+     */
+    public SeOldHwEventDetails getSeOldHwEventDetails() {
+        return seOldHwEventDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param seOldHwEventDetails set the seOldHwEventDetails.
+     */
+    public void setSeOldHwEventDetails(SeOldHwEventDetails seOldHwEventDetails) {
+        this.seOldHwEventDetails = seOldHwEventDetails;
     }
 
     /**
@@ -5454,6 +5640,30 @@ public class EventDetails  {
      */
     public void setSslRevokedDetails(SSLRevokedDetails sslRevokedDetails) {
         this.sslRevokedDetails = sslRevokedDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Supervisor se group free license capacity exhausted/available details.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return supervisorSeGroupFreeLicenseDetails
+     */
+    public SupervisorSeGroupFreeLicenseDetails getSupervisorSeGroupFreeLicenseDetails() {
+        return supervisorSeGroupFreeLicenseDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Supervisor se group free license capacity exhausted/available details.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param supervisorSeGroupFreeLicenseDetails set the supervisorSeGroupFreeLicenseDetails.
+     */
+    public void setSupervisorSeGroupFreeLicenseDetails(SupervisorSeGroupFreeLicenseDetails supervisorSeGroupFreeLicenseDetails) {
+        this.supervisorSeGroupFreeLicenseDetails = supervisorSeGroupFreeLicenseDetails;
     }
 
     /**
@@ -6432,6 +6642,7 @@ public class EventDetails  {
   Objects.equals(this.seRateLimiterDropDetails, objEventDetails.seRateLimiterDropDetails)&&
   Objects.equals(this.seQatModeEventDetail, objEventDetails.seQatModeEventDetail)&&
   Objects.equals(this.sePcapModeEventDetails, objEventDetails.sePcapModeEventDetails)&&
+  Objects.equals(this.seOldHwEventDetails, objEventDetails.seOldHwEventDetails)&&
   Objects.equals(this.seHmPoolDetails, objEventDetails.seHmPoolDetails)&&
   Objects.equals(this.seHmVsDetails, objEventDetails.seHmVsDetails)&&
   Objects.equals(this.sePersistenceDetails, objEventDetails.sePersistenceDetails)&&
@@ -6441,6 +6652,7 @@ public class EventDetails  {
   Objects.equals(this.seGeoDbDetails, objEventDetails.seGeoDbDetails)&&
   Objects.equals(this.vsConfigSedatastoreDlFail, objEventDetails.vsConfigSedatastoreDlFail)&&
   Objects.equals(this.seConfigSedatastoreDlFail, objEventDetails.seConfigSedatastoreDlFail)&&
+  Objects.equals(this.seClfDetails, objEventDetails.seClfDetails)&&
   Objects.equals(this.configCreateDetails, objEventDetails.configCreateDetails)&&
   Objects.equals(this.configUpdateDetails, objEventDetails.configUpdateDetails)&&
   Objects.equals(this.configDeleteDetails, objEventDetails.configDeleteDetails)&&
@@ -6464,6 +6676,11 @@ public class EventDetails  {
   Objects.equals(this.sslRevokedDetails, objEventDetails.sslRevokedDetails)&&
   Objects.equals(this.sslExpiredDetails, objEventDetails.sslExpiredDetails)&&
   Objects.equals(this.samlMetadataFailedEvents, objEventDetails.samlMetadataFailedEvents)&&
+  Objects.equals(this.oidcSessionTerminatedDetails, objEventDetails.oidcSessionTerminatedDetails)&&
+  Objects.equals(this.oidcIdpUnreachableDetails, objEventDetails.oidcIdpUnreachableDetails)&&
+  Objects.equals(this.oidcClientAuthRejectedDetails, objEventDetails.oidcClientAuthRejectedDetails)&&
+  Objects.equals(this.oidcBearerAuthFailedDetails, objEventDetails.oidcBearerAuthFailedDetails)&&
+  Objects.equals(this.oidcClientSecretDetails, objEventDetails.oidcClientSecretDetails)&&
   Objects.equals(this.clusterNodeAddDetails, objEventDetails.clusterNodeAddDetails)&&
   Objects.equals(this.clusterNodeRemoveDetails, objEventDetails.clusterNodeRemoveDetails)&&
   Objects.equals(this.clusterServiceFailedDetails, objEventDetails.clusterServiceFailedDetails)&&
@@ -6589,6 +6806,7 @@ public class EventDetails  {
   Objects.equals(this.licenseTierSwitchDetails, objEventDetails.licenseTierSwitchDetails)&&
   Objects.equals(this.centralLicenseSubscriptionDetails, objEventDetails.centralLicenseSubscriptionDetails)&&
   Objects.equals(this.centralLicenseRefreshDetails, objEventDetails.centralLicenseRefreshDetails)&&
+  Objects.equals(this.supervisorSeGroupFreeLicenseDetails, objEventDetails.supervisorSeGroupFreeLicenseDetails)&&
   Objects.equals(this.genericAuditComplianceEventInfo, objEventDetails.genericAuditComplianceEventInfo)&&
   Objects.equals(this.apiserverRequestQueueFullEventInfo, objEventDetails.apiserverRequestQueueFullEventInfo)&&
   Objects.equals(this.apiserverRequestQueueRecoveryEventInfo, objEventDetails.apiserverRequestQueueRecoveryEventInfo)&&
@@ -6755,6 +6973,11 @@ public class EventDetails  {
                         sb.append("    nwSubnetClashDetails: ").append(toIndentedString(nwSubnetClashDetails)).append("\n");
                         sb.append("    nwSummarizedDetails: ").append(toIndentedString(nwSummarizedDetails)).append("\n");
                         sb.append("    ociInfo: ").append(toIndentedString(ociInfo)).append("\n");
+                        sb.append("    oidcBearerAuthFailedDetails: ").append(toIndentedString(oidcBearerAuthFailedDetails)).append("\n");
+                        sb.append("    oidcClientAuthRejectedDetails: ").append(toIndentedString(oidcClientAuthRejectedDetails)).append("\n");
+                        sb.append("    oidcClientSecretDetails: ").append(toIndentedString(oidcClientSecretDetails)).append("\n");
+                        sb.append("    oidcIdpUnreachableDetails: ").append(toIndentedString(oidcIdpUnreachableDetails)).append("\n");
+                        sb.append("    oidcSessionTerminatedDetails: ").append(toIndentedString(oidcSessionTerminatedDetails)).append("\n");
                         sb.append("    osApiVerCheckFailure: ").append(toIndentedString(osApiVerCheckFailure)).append("\n");
                         sb.append("    osInfraDetails: ").append(toIndentedString(osInfraDetails)).append("\n");
                         sb.append("    osIpDetails: ").append(toIndentedString(osIpDetails)).append("\n");
@@ -6781,6 +7004,7 @@ public class EventDetails  {
                         sb.append("    seAutoscalerEventDetails: ").append(toIndentedString(seAutoscalerEventDetails)).append("\n");
                         sb.append("    seBgpPeerDownDetails: ").append(toIndentedString(seBgpPeerDownDetails)).append("\n");
                         sb.append("    seBgpPeerStateChangeDetails: ").append(toIndentedString(seBgpPeerStateChangeDetails)).append("\n");
+                        sb.append("    seClfDetails: ").append(toIndentedString(seClfDetails)).append("\n");
                         sb.append("    seConfigSedatastoreDlFail: ").append(toIndentedString(seConfigSedatastoreDlFail)).append("\n");
                         sb.append("    seDebugModeEventDetail: ").append(toIndentedString(seDebugModeEventDetail)).append("\n");
                         sb.append("    seDetails: ").append(toIndentedString(seDetails)).append("\n");
@@ -6805,6 +7029,7 @@ public class EventDetails  {
                         sb.append("    seMemoryLimitEventDetails: ").append(toIndentedString(seMemoryLimitEventDetails)).append("\n");
                         sb.append("    seNtpSynchronizationFailed: ").append(toIndentedString(seNtpSynchronizationFailed)).append("\n");
                         sb.append("    seObjsyncPeerDownDetails: ").append(toIndentedString(seObjsyncPeerDownDetails)).append("\n");
+                        sb.append("    seOldHwEventDetails: ").append(toIndentedString(seOldHwEventDetails)).append("\n");
                         sb.append("    sePcapModeEventDetails: ").append(toIndentedString(sePcapModeEventDetails)).append("\n");
                         sb.append("    sePersistenceDetails: ").append(toIndentedString(sePersistenceDetails)).append("\n");
                         sb.append("    sePoolLbDetails: ").append(toIndentedString(sePoolLbDetails)).append("\n");
@@ -6841,6 +7066,7 @@ public class EventDetails  {
                         sb.append("    sslRenewDetails: ").append(toIndentedString(sslRenewDetails)).append("\n");
                         sb.append("    sslRenewFailedDetails: ").append(toIndentedString(sslRenewFailedDetails)).append("\n");
                         sb.append("    sslRevokedDetails: ").append(toIndentedString(sslRevokedDetails)).append("\n");
+                        sb.append("    supervisorSeGroupFreeLicenseDetails: ").append(toIndentedString(supervisorSeGroupFreeLicenseDetails)).append("\n");
                         sb.append("    switchoverDetails: ").append(toIndentedString(switchoverDetails)).append("\n");
                         sb.append("    switchoverFailDetails: ").append(toIndentedString(switchoverFailDetails)).append("\n");
                         sb.append("    syncServicesInfo: ").append(toIndentedString(syncServicesInfo)).append("\n");
