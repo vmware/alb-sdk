@@ -416,6 +416,21 @@ type EventDetails struct {
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	OciInfo *OCISetup `json:"oci_info,omitempty"`
 
+	// Details about Bearer tokens of an OIDC Auth Profile rejected in the last minute. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcBearerAuthFailedDetails *OIDCBearerAuthFailedDetails `json:"oidc_bearer_auth_failed_details,omitempty"`
+
+	// Details about an OIDC IdP rejecting the client ID and secret or key that Avi authenticates with. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcClientAuthRejectedDetails *OIDCClientAuthRejectedDetails `json:"oidc_client_auth_rejected_details,omitempty"`
+
+	// Details about the client secret lifecycle of an OIDC client  rotation outcome or upcoming expiry. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcClientSecretDetails *OIDCClientSecretDetails `json:"oidc_client_secret_details,omitempty"`
+
+	// Details about a failed call to an OIDC IdP. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcIdpUnreachableDetails *OIDCIDPUnreachableDetails `json:"oidc_idp_unreachable_details,omitempty"`
+
+	// Details about an OIDC SSO session ended by inline refresh. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	OidcSessionTerminatedDetails *OIDCSessionTerminatedDetails `json:"oidc_session_terminated_details,omitempty"`
+
 	//  Field introduced in 20.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	OsAPIVerCheckFailure *OpenStackAPIVersionCheckFailure `json:"os_api_ver_check_failure,omitempty"`
 
