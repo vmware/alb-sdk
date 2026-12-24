@@ -229,6 +229,9 @@ public class ControllerProperties extends AviRestResource  {
     @JsonProperty("max_threads_cc_vip_bg_worker")
     private Integer maxThreadsCcVipBgWorker = 20;
 
+    @JsonProperty("oidc_controller_client_secret_job_period")
+    private Integer oidcControllerClientSecretJobPeriod = 24;
+
     @JsonProperty("permission_scoped_shared_admin_networks")
     private Boolean permissionScopedSharedAdminNetworks = false;
 
@@ -2202,6 +2205,34 @@ public class ControllerProperties extends AviRestResource  {
 
     /**
      * This is the getter method this will return the attribute value.
+     * Period in hours of the job that checks oidc client secret expiry and rotates secrets with secret_rotation.
+     * Allowed values are 1-24.
+     * Field introduced in 32.1.6.
+     * Unit is hours.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as 24.
+     * @return oidcControllerClientSecretJobPeriod
+     */
+    public Integer getOidcControllerClientSecretJobPeriod() {
+        return oidcControllerClientSecretJobPeriod;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Period in hours of the job that checks oidc client secret expiry and rotates secrets with secret_rotation.
+     * Allowed values are 1-24.
+     * Field introduced in 32.1.6.
+     * Unit is hours.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as 24.
+     * @param oidcControllerClientSecretJobPeriod set the oidcControllerClientSecretJobPeriod.
+     */
+    public void setOidcControllerClientSecretJobPeriod(Integer  oidcControllerClientSecretJobPeriod) {
+        this.oidcControllerClientSecretJobPeriod = oidcControllerClientSecretJobPeriod;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
      * Network and vrfcontext objects from the admin tenant will not be shared to non-admin tenants unless admin permissions are granted.
      * Field introduced in 18.2.7, 20.1.1.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
@@ -3714,7 +3745,8 @@ public class ControllerProperties extends AviRestResource  {
   Objects.equals(this.ipglsClientCacheSize, objControllerProperties.ipglsClientCacheSize)&&
   Objects.equals(this.ipglsClientCacheTtlMinutes, objControllerProperties.ipglsClientCacheTtlMinutes)&&
   Objects.equals(this.eventManagerApiRateLimitPerMin, objControllerProperties.eventManagerApiRateLimitPerMin)&&
-  Objects.equals(this.clockSkewConfig, objControllerProperties.clockSkewConfig);
+  Objects.equals(this.clockSkewConfig, objControllerProperties.clockSkewConfig)&&
+  Objects.equals(this.oidcControllerClientSecretJobPeriod, objControllerProperties.oidcControllerClientSecretJobPeriod);
     }
 
     @Override
@@ -3790,6 +3822,7 @@ public class ControllerProperties extends AviRestResource  {
                         sb.append("    maxSeqAttachIpFailures: ").append(toIndentedString(maxSeqAttachIpFailures)).append("\n");
                         sb.append("    maxSeqVnicFailures: ").append(toIndentedString(maxSeqVnicFailures)).append("\n");
                         sb.append("    maxThreadsCcVipBgWorker: ").append(toIndentedString(maxThreadsCcVipBgWorker)).append("\n");
+                        sb.append("    oidcControllerClientSecretJobPeriod: ").append(toIndentedString(oidcControllerClientSecretJobPeriod)).append("\n");
                         sb.append("    permissionScopedSharedAdminNetworks: ").append(toIndentedString(permissionScopedSharedAdminNetworks)).append("\n");
                         sb.append("    persistenceKeyRotatePeriod: ").append(toIndentedString(persistenceKeyRotatePeriod)).append("\n");
                         sb.append("    portalRequestBurstLimit: ").append(toIndentedString(portalRequestBurstLimit)).append("\n");
