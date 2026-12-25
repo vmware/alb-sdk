@@ -21,10 +21,39 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ExpirationConstraint  {
+    @JsonProperty("password_expiration")
+    private Boolean passwordExpiration = true;
+
     @JsonProperty("password_expiration_days")
     private Integer passwordExpirationDays = 365;
 
 
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Enable password expiration.
+     * When disabled, passwords never expire.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as true.
+     * @return passwordExpiration
+     */
+    public Boolean getPasswordExpiration() {
+        return passwordExpiration;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Enable password expiration.
+     * When disabled, passwords never expire.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as true.
+     * @param passwordExpiration set the passwordExpiration.
+     */
+    public void setPasswordExpiration(Boolean  passwordExpiration) {
+        this.passwordExpiration = passwordExpiration;
+    }
 
     /**
      * This is the getter method this will return the attribute value.
@@ -66,14 +95,16 @@ public class ExpirationConstraint  {
           return false;
       }
       ExpirationConstraint objExpirationConstraint = (ExpirationConstraint) o;
-      return   Objects.equals(this.passwordExpirationDays, objExpirationConstraint.passwordExpirationDays);
+      return   Objects.equals(this.passwordExpirationDays, objExpirationConstraint.passwordExpirationDays)&&
+  Objects.equals(this.passwordExpiration, objExpirationConstraint.passwordExpiration);
     }
 
     @Override
     public String toString() {
       StringBuilder sb = new StringBuilder();
       sb.append("class ExpirationConstraint {\n");
-                  sb.append("    passwordExpirationDays: ").append(toIndentedString(passwordExpirationDays)).append("\n");
+                  sb.append("    passwordExpiration: ").append(toIndentedString(passwordExpiration)).append("\n");
+                        sb.append("    passwordExpirationDays: ").append(toIndentedString(passwordExpirationDays)).append("\n");
                   sb.append("}");
       return sb.toString();
     }
