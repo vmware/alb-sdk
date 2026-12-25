@@ -308,7 +308,7 @@ public class ControllerProperties extends AviRestResource  {
     private Boolean sharedSslCertificates = false;
 
     @JsonProperty("skip_beego_perf_collection")
-    private Boolean skipBeegoPerfCollection = false;
+    private Boolean skipBeegoPerfCollection = true;
 
     @JsonProperty("soft_min_mem_per_se_limit")
     private Integer softMinMemPerSeLimit = 1900;
@@ -2866,7 +2866,7 @@ public class ControllerProperties extends AviRestResource  {
      * Skip api performance collection for requests going through the apiserver.
      * Field introduced in 31.1.1.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
-     * Default value when not specified in API or module is interpreted by Avi Controller as false.
+     * Default value when not specified in API or module is interpreted by Avi Controller as true.
      * @return skipBeegoPerfCollection
      */
     public Boolean getSkipBeegoPerfCollection() {
@@ -2878,7 +2878,7 @@ public class ControllerProperties extends AviRestResource  {
      * Skip api performance collection for requests going through the apiserver.
      * Field introduced in 31.1.1.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
-     * Default value when not specified in API or module is interpreted by Avi Controller as false.
+     * Default value when not specified in API or module is interpreted by Avi Controller as true.
      * @param skipBeegoPerfCollection set the skipBeegoPerfCollection.
      */
     public void setSkipBeegoPerfCollection(Boolean  skipBeegoPerfCollection) {
