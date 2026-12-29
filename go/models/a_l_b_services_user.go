@@ -15,8 +15,7 @@ type ALBServicesUser struct {
 	AccountName *string `json:"account_name,omitempty"`
 
 	// Email ID of the portal user. Field introduced in 20.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
-	// Required: true
-	Email *string `json:"email"`
+	Email *string `json:"email,omitempty"`
 
 	// Information about all the accounts managed by user in the customer portal. Field introduced in 20.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	ManagedAccounts []*ALBServicesAccount `json:"managed_accounts,omitempty"`
