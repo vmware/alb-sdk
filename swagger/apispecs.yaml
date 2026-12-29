@@ -122840,6 +122840,7 @@ definitions:
           Apiserver. Field introduced in 31.1.1. Allowed with any value in Enterprise,
           Essentials, Basic, Enterprise with Cloud Services edition.
         type: boolean
+        default: true
       soft_min_mem_per_se_limit:
         description: Soft Limit on the minimum SE Memory that an SE needs to have
           on SE Register. Field introduced in 30.1.1. Unit is MB. Allowed with any
