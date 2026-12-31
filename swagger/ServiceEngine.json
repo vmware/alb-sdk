@@ -18008,7 +18008,7 @@
                 "short_probe_interval": {
                     "description": "Wait time between two consecutive short probe health checks. Allowed values are 1-3600. Field introduced in 31.1.1. Unit is SEC. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
                     "type": "integer",
-                    "default": 30,
+                    "default": 15,
                     "format": "uint32"
                 },
                 "sites": {
