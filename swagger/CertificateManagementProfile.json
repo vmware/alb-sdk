@@ -1,7 +1,7 @@
 {
     "swagger": "2.0",
     "info": {
-        "version": "32.1.4",
+        "version": "32.1.6",
         "title": "Avi CertificateManagementProfile Object API",
         "contact": {
             "name": "Avi Networks Inc.",
@@ -570,6 +570,10 @@
                 },
                 "name": {
                     "description": "Name of the PKI Profile. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
+                    "type": "string"
+                },
+                "pki_profile_ref": {
+                    "description": "Reference to the PKI Profile containing CA certificates used by the certificate renewal control script. If no value is passed, the system trust store is passed to the script. It is a reference to an object of type PKIProfile. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.",
                     "type": "string"
                 },
                 "run_script_ref": {
