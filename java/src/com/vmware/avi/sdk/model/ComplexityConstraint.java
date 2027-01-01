@@ -21,6 +21,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ComplexityConstraint  {
+    @JsonProperty("max_length")
+    private Integer maxLength = 128;
+
     @JsonProperty("min_length")
     private Integer minLength = 15;
 
@@ -39,7 +42,36 @@ public class ComplexityConstraint  {
     @JsonProperty("password_history")
     private Integer passwordHistory = 5;
 
+    @JsonProperty("special_chars")
+    private String specialChars = "!@#$%^&*()~";
 
+
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Maximum password length.
+     * Allowed values are 64-128.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as 128.
+     * @return maxLength
+     */
+    public Integer getMaxLength() {
+        return maxLength;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Maximum password length.
+     * Allowed values are 64-128.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as 128.
+     * @param maxLength set the maxLength.
+     */
+    public void setMaxLength(Integer  maxLength) {
+        this.maxLength = maxLength;
+    }
 
     /**
      * This is the getter method this will return the attribute value.
@@ -201,6 +233,34 @@ public class ComplexityConstraint  {
         this.passwordHistory = passwordHistory;
     }
 
+    /**
+     * This is the getter method this will return the attribute value.
+     * The special characters a password may contain.
+     * Must be a non-empty subset of `~!@#$%^&*()_-+={}[]|\ ;''<>,.?/.
+     * This set is authoritative  a special character outside it is rejected, and only characters listed here satisfy min_special.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as "!@#$%^&*()~".
+     * @return specialChars
+     */
+    public String getSpecialChars() {
+        return specialChars;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * The special characters a password may contain.
+     * Must be a non-empty subset of `~!@#$%^&*()_-+={}[]|\ ;''<>,.?/.
+     * This set is authoritative  a special character outside it is rejected, and only characters listed here satisfy min_special.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as "!@#$%^&*()~".
+     * @param specialChars set the specialChars.
+     */
+    public void setSpecialChars(String  specialChars) {
+        this.specialChars = specialChars;
+    }
+
 
     @Override
     public boolean equals(java.lang.Object o) {
@@ -216,19 +276,23 @@ public class ComplexityConstraint  {
   Objects.equals(this.minLowercase, objComplexityConstraint.minLowercase)&&
   Objects.equals(this.minSpecial, objComplexityConstraint.minSpecial)&&
   Objects.equals(this.minNumeric, objComplexityConstraint.minNumeric)&&
-  Objects.equals(this.passwordHistory, objComplexityConstraint.passwordHistory);
+  Objects.equals(this.passwordHistory, objComplexityConstraint.passwordHistory)&&
+  Objects.equals(this.maxLength, objComplexityConstraint.maxLength)&&
+  Objects.equals(this.specialChars, objComplexityConstraint.specialChars);
     }
 
     @Override
     public String toString() {
       StringBuilder sb = new StringBuilder();
       sb.append("class ComplexityConstraint {\n");
-                  sb.append("    minLength: ").append(toIndentedString(minLength)).append("\n");
+                  sb.append("    maxLength: ").append(toIndentedString(maxLength)).append("\n");
+                        sb.append("    minLength: ").append(toIndentedString(minLength)).append("\n");
                         sb.append("    minLowercase: ").append(toIndentedString(minLowercase)).append("\n");
                         sb.append("    minNumeric: ").append(toIndentedString(minNumeric)).append("\n");
                         sb.append("    minSpecial: ").append(toIndentedString(minSpecial)).append("\n");
                         sb.append("    minUppercase: ").append(toIndentedString(minUppercase)).append("\n");
                         sb.append("    passwordHistory: ").append(toIndentedString(passwordHistory)).append("\n");
+                        sb.append("    specialChars: ").append(toIndentedString(specialChars)).append("\n");
                   sb.append("}");
       return sb.toString();
     }
