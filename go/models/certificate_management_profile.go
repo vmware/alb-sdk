@@ -19,6 +19,9 @@ type CertificateManagementProfile struct {
 	// Required: true
 	Name *string `json:"name"`
 
+	// Reference to the PKI Profile containing CA certificates used by the certificate renewal control script. If no value is passed, the system trust store is passed to the script. It is a reference to an object of type PKIProfile. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	PkiProfileRef *string `json:"pki_profile_ref,omitempty"`
+
 	// Alert script config object for certificate management profile. It is a reference to an object of type AlertScriptConfig. Field introduced in 20.1.3. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	// Required: true
 	RunScriptRef *string `json:"run_script_ref"`

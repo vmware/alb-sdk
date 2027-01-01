@@ -52,6 +52,7 @@ type AviClient struct {
 	CertJwtStore                             *CertJwtStoreClient
 	CertificateManagementProfile             *CertificateManagementProfileClient
 	CheckPasswordResponse                    *CheckPasswordResponseClient
+	ClfProfile                               *ClfProfileClient
 	Cloud                                    *CloudClient
 	CloudConnectorUser                       *CloudConnectorUserClient
 	CloudInventory                           *CloudInventoryClient
@@ -114,6 +115,7 @@ type AviClient struct {
 	LabelProfile                             *LabelProfileClient
 	LicenseLedgerDetails                     *LicenseLedgerDetailsClient
 	LicenseStatus                            *LicenseStatusClient
+	LicenseSummary                           *LicenseSummaryClient
 	LicenseUsageInfo                         *LicenseUsageInfoClient
 	LicensingActionResult                    *LicensingActionResultClient
 	LicensingSerialKeyRequest                *LicensingSerialKeyRequestClient
@@ -131,6 +133,7 @@ type AviClient struct {
 	NetworkService                           *NetworkServiceClient
 	NetworkSubnetList                        *NetworkSubnetListClient
 	NsxtSegmentRuntime                       *NsxtSegmentRuntimeClient
+	OAuth2ClientCredentials                  *OAuth2ClientCredentialsClient
 	ObjectGraphList                          *ObjectGraphListClient
 	PKIProfile                               *PKIProfileClient
 	PatchControllerParams                    *PatchControllerParamsClient
@@ -294,6 +297,7 @@ func NewAviClient(host string, username string, options ...func(*session.AviSess
 	aviClient.CertJwtStore = NewCertJwtStoreClient(aviSession)
 	aviClient.CertificateManagementProfile = NewCertificateManagementProfileClient(aviSession)
 	aviClient.CheckPasswordResponse = NewCheckPasswordResponseClient(aviSession)
+	aviClient.ClfProfile = NewClfProfileClient(aviSession)
 	aviClient.Cloud = NewCloudClient(aviSession)
 	aviClient.CloudConnectorUser = NewCloudConnectorUserClient(aviSession)
 	aviClient.CloudInventory = NewCloudInventoryClient(aviSession)
@@ -356,6 +360,7 @@ func NewAviClient(host string, username string, options ...func(*session.AviSess
 	aviClient.LabelProfile = NewLabelProfileClient(aviSession)
 	aviClient.LicenseLedgerDetails = NewLicenseLedgerDetailsClient(aviSession)
 	aviClient.LicenseStatus = NewLicenseStatusClient(aviSession)
+	aviClient.LicenseSummary = NewLicenseSummaryClient(aviSession)
 	aviClient.LicenseUsageInfo = NewLicenseUsageInfoClient(aviSession)
 	aviClient.LicensingActionResult = NewLicensingActionResultClient(aviSession)
 	aviClient.LicensingSerialKeyRequest = NewLicensingSerialKeyRequestClient(aviSession)
@@ -373,6 +378,7 @@ func NewAviClient(host string, username string, options ...func(*session.AviSess
 	aviClient.NetworkService = NewNetworkServiceClient(aviSession)
 	aviClient.NetworkSubnetList = NewNetworkSubnetListClient(aviSession)
 	aviClient.NsxtSegmentRuntime = NewNsxtSegmentRuntimeClient(aviSession)
+	aviClient.OAuth2ClientCredentials = NewOAuth2ClientCredentialsClient(aviSession)
 	aviClient.ObjectGraphList = NewObjectGraphListClient(aviSession)
 	aviClient.PKIProfile = NewPKIProfileClient(aviSession)
 	aviClient.PatchControllerParams = NewPatchControllerParamsClient(aviSession)
