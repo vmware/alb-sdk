@@ -426,6 +426,9 @@ public class EventDetails  {
     @JsonProperty("nw_summarized_details")
     private SummarizedInfo nwSummarizedDetails;
 
+    @JsonProperty("oauth2_client_secret_details")
+    private OAuth2ClientSecretDetails oauth2ClientSecretDetails;
+
     @JsonProperty("oci_info")
     private OCISetup ociInfo;
 
@@ -3686,6 +3689,30 @@ public class EventDetails  {
 
     /**
      * This is the getter method this will return the attribute value.
+     * Client secret rotation or reset details.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oauth2ClientSecretDetails
+     */
+    public OAuth2ClientSecretDetails getOauth2ClientSecretDetails() {
+        return oauth2ClientSecretDetails;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Client secret rotation or reset details.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oauth2ClientSecretDetails set the oauth2ClientSecretDetails.
+     */
+    public void setOauth2ClientSecretDetails(OAuth2ClientSecretDetails oauth2ClientSecretDetails) {
+        this.oauth2ClientSecretDetails = oauth2ClientSecretDetails;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
      * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
      * Default value when not specified in API or module is interpreted by Avi Controller as null.
      * @return ociInfo
@@ -6733,6 +6760,7 @@ public class EventDetails  {
   Objects.equals(this.oidcClientAuthRejectedDetails, objEventDetails.oidcClientAuthRejectedDetails)&&
   Objects.equals(this.oidcBearerAuthFailedDetails, objEventDetails.oidcBearerAuthFailedDetails)&&
   Objects.equals(this.oidcClientSecretDetails, objEventDetails.oidcClientSecretDetails)&&
+  Objects.equals(this.oauth2ClientSecretDetails, objEventDetails.oauth2ClientSecretDetails)&&
   Objects.equals(this.clusterNodeAddDetails, objEventDetails.clusterNodeAddDetails)&&
   Objects.equals(this.clusterNodeRemoveDetails, objEventDetails.clusterNodeRemoveDetails)&&
   Objects.equals(this.clusterServiceFailedDetails, objEventDetails.clusterServiceFailedDetails)&&
@@ -7024,6 +7052,7 @@ public class EventDetails  {
                         sb.append("    ntpWeakAuthAlgorithmEventDetails: ").append(toIndentedString(ntpWeakAuthAlgorithmEventDetails)).append("\n");
                         sb.append("    nwSubnetClashDetails: ").append(toIndentedString(nwSubnetClashDetails)).append("\n");
                         sb.append("    nwSummarizedDetails: ").append(toIndentedString(nwSummarizedDetails)).append("\n");
+                        sb.append("    oauth2ClientSecretDetails: ").append(toIndentedString(oauth2ClientSecretDetails)).append("\n");
                         sb.append("    ociInfo: ").append(toIndentedString(ociInfo)).append("\n");
                         sb.append("    oidcBearerAuthFailedDetails: ").append(toIndentedString(oidcBearerAuthFailedDetails)).append("\n");
                         sb.append("    oidcClientAuthRejectedDetails: ").append(toIndentedString(oidcClientAuthRejectedDetails)).append("\n");

@@ -229,6 +229,9 @@ public class ControllerProperties extends AviRestResource  {
     @JsonProperty("max_threads_cc_vip_bg_worker")
     private Integer maxThreadsCcVipBgWorker = 20;
 
+    @JsonProperty("oauth2_client_secret_rotation_policy")
+    private OAuth2ClientSecretRotationPolicy oauth2ClientSecretRotationPolicy;
+
     @JsonProperty("oidc_controller_client_secret_job_period")
     private Integer oidcControllerClientSecretJobPeriod = 24;
 
@@ -2205,6 +2208,30 @@ public class ControllerProperties extends AviRestResource  {
 
     /**
      * This is the getter method this will return the attribute value.
+     * Rotation policy of the registered client secrets.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return oauth2ClientSecretRotationPolicy
+     */
+    public OAuth2ClientSecretRotationPolicy getOauth2ClientSecretRotationPolicy() {
+        return oauth2ClientSecretRotationPolicy;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Rotation policy of the registered client secrets.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param oauth2ClientSecretRotationPolicy set the oauth2ClientSecretRotationPolicy.
+     */
+    public void setOauth2ClientSecretRotationPolicy(OAuth2ClientSecretRotationPolicy oauth2ClientSecretRotationPolicy) {
+        this.oauth2ClientSecretRotationPolicy = oauth2ClientSecretRotationPolicy;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
      * Period in hours of the job that checks oidc client secret expiry and rotates secrets with secret_rotation.
      * Allowed values are 1-24.
      * Field introduced in 32.1.6.
@@ -3746,7 +3773,8 @@ public class ControllerProperties extends AviRestResource  {
   Objects.equals(this.ipglsClientCacheTtlMinutes, objControllerProperties.ipglsClientCacheTtlMinutes)&&
   Objects.equals(this.eventManagerApiRateLimitPerMin, objControllerProperties.eventManagerApiRateLimitPerMin)&&
   Objects.equals(this.clockSkewConfig, objControllerProperties.clockSkewConfig)&&
-  Objects.equals(this.oidcControllerClientSecretJobPeriod, objControllerProperties.oidcControllerClientSecretJobPeriod);
+  Objects.equals(this.oidcControllerClientSecretJobPeriod, objControllerProperties.oidcControllerClientSecretJobPeriod)&&
+  Objects.equals(this.oauth2ClientSecretRotationPolicy, objControllerProperties.oauth2ClientSecretRotationPolicy);
     }
 
     @Override
@@ -3822,6 +3850,7 @@ public class ControllerProperties extends AviRestResource  {
                         sb.append("    maxSeqAttachIpFailures: ").append(toIndentedString(maxSeqAttachIpFailures)).append("\n");
                         sb.append("    maxSeqVnicFailures: ").append(toIndentedString(maxSeqVnicFailures)).append("\n");
                         sb.append("    maxThreadsCcVipBgWorker: ").append(toIndentedString(maxThreadsCcVipBgWorker)).append("\n");
+                        sb.append("    oauth2ClientSecretRotationPolicy: ").append(toIndentedString(oauth2ClientSecretRotationPolicy)).append("\n");
                         sb.append("    oidcControllerClientSecretJobPeriod: ").append(toIndentedString(oidcControllerClientSecretJobPeriod)).append("\n");
                         sb.append("    permissionScopedSharedAdminNetworks: ").append(toIndentedString(permissionScopedSharedAdminNetworks)).append("\n");
                         sb.append("    persistenceKeyRotatePeriod: ").append(toIndentedString(persistenceKeyRotatePeriod)).append("\n");

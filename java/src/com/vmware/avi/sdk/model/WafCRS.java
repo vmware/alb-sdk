@@ -27,6 +27,9 @@ public class WafCRS extends AviRestResource  {
     @JsonProperty("description")
     private String description;
 
+    @JsonProperty("features")
+    private List<WafCRSFeatureInfo> features;
+
     @JsonProperty("files")
     private List<WafDataFile> files;
 
@@ -42,6 +45,9 @@ public class WafCRS extends AviRestResource  {
     @JsonProperty("markers")
     private List<RoleFilterMatchLabel> markers;
 
+    @JsonProperty("migrations")
+    private List<WafCRSMigration> migrations;
+
     @JsonProperty("name")
     private String name;
 
@@ -56,6 +62,9 @@ public class WafCRS extends AviRestResource  {
 
     @JsonProperty("tenant_ref")
     private String tenantRef;
+
+    @JsonProperty("train")
+    private String train = "WAF_CRS_TRAIN_3";
 
     @JsonProperty("url")
     private String url = "url";
@@ -129,6 +138,54 @@ public class WafCRS extends AviRestResource  {
      */
     public void setDescription(String  description) {
         this.description = description;
+    }
+    /**
+     * This is the getter method this will return the attribute value.
+     * Features used by rules in this ruleset, with the minimum avi releases that support them.
+     * Used by controller and ui to report rules that are skipped on systems without a feature.
+     * The feature check itself is done by the service engine.
+     * Field introduced in 32.1.6.
+     * Maximum of 64 items allowed.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return features
+     */
+    public List<WafCRSFeatureInfo> getFeatures() {
+        return features;
+    }
+
+    /**
+     * This is the setter method. this will set the features
+     * Features used by rules in this ruleset, with the minimum avi releases that support them.
+     * Used by controller and ui to report rules that are skipped on systems without a feature.
+     * The feature check itself is done by the service engine.
+     * Field introduced in 32.1.6.
+     * Maximum of 64 items allowed.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return features
+     */
+    public void setFeatures(List<WafCRSFeatureInfo>  features) {
+        this.features = features;
+    }
+
+    /**
+     * This is the setter method this will set the features
+     * Features used by rules in this ruleset, with the minimum avi releases that support them.
+     * Used by controller and ui to report rules that are skipped on systems without a feature.
+     * The feature check itself is done by the service engine.
+     * Field introduced in 32.1.6.
+     * Maximum of 64 items allowed.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return features
+     */
+    public WafCRS addFeaturesItem(WafCRSFeatureInfo featuresItem) {
+      if (this.features == null) {
+        this.features = new ArrayList<WafCRSFeatureInfo>();
+      }
+      this.features.add(featuresItem);
+      return this;
     }
     /**
      * This is the getter method this will return the attribute value.
@@ -313,6 +370,51 @@ public class WafCRS extends AviRestResource  {
       this.markers.add(markersItem);
       return this;
     }
+    /**
+     * This is the getter method this will return the attribute value.
+     * Rule mappings from older trains to this crs, at most one per source train.
+     * Used when a policy is moved to this crs to migrate its exclusions and overrides.
+     * Field introduced in 32.1.6.
+     * Maximum of 4 items allowed.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return migrations
+     */
+    public List<WafCRSMigration> getMigrations() {
+        return migrations;
+    }
+
+    /**
+     * This is the setter method. this will set the migrations
+     * Rule mappings from older trains to this crs, at most one per source train.
+     * Used when a policy is moved to this crs to migrate its exclusions and overrides.
+     * Field introduced in 32.1.6.
+     * Maximum of 4 items allowed.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return migrations
+     */
+    public void setMigrations(List<WafCRSMigration>  migrations) {
+        this.migrations = migrations;
+    }
+
+    /**
+     * This is the setter method this will set the migrations
+     * Rule mappings from older trains to this crs, at most one per source train.
+     * Used when a policy is moved to this crs to migrate its exclusions and overrides.
+     * Field introduced in 32.1.6.
+     * Maximum of 4 items allowed.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return migrations
+     */
+    public WafCRS addMigrationsItem(WafCRSMigration migrationsItem) {
+      if (this.migrations == null) {
+        this.migrations = new ArrayList<WafCRSMigration>();
+      }
+      this.migrations.add(migrationsItem);
+      return this;
+    }
 
     /**
      * This is the getter method this will return the attribute value.
@@ -465,6 +567,34 @@ public class WafCRS extends AviRestResource  {
     public void setTenantRef(String  tenantRef) {
         this.tenantRef = tenantRef;
     }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Crs train (upstream major release) of this ruleset.
+     * Part of the integrity value for crs-4 and later trains.
+     * Enum options - WAF_CRS_TRAIN_3, WAF_CRS_TRAIN_4.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as "WAF_CRS_TRAIN_3".
+     * @return train
+     */
+    public String getTrain() {
+        return train;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Crs train (upstream major release) of this ruleset.
+     * Part of the integrity value for crs-4 and later trains.
+     * Enum options - WAF_CRS_TRAIN_3, WAF_CRS_TRAIN_4.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as "WAF_CRS_TRAIN_3".
+     * @param train set the train.
+     */
+    public void setTrain(String  train) {
+        this.train = train;
+    }
     /**
      * This is the getter method this will return the attribute value.
      * Avi controller URL of the object.
@@ -552,7 +682,10 @@ public class WafCRS extends AviRestResource  {
   Objects.equals(this.restrictedExtensions, objWafCRS.restrictedExtensions)&&
   Objects.equals(this.restrictedHeaders, objWafCRS.restrictedHeaders)&&
   Objects.equals(this.allowedRequestContentTypeCharsets, objWafCRS.allowedRequestContentTypeCharsets)&&
-  Objects.equals(this.integrityValues, objWafCRS.integrityValues);
+  Objects.equals(this.integrityValues, objWafCRS.integrityValues)&&
+  Objects.equals(this.train, objWafCRS.train)&&
+  Objects.equals(this.features, objWafCRS.features)&&
+  Objects.equals(this.migrations, objWafCRS.migrations);
     }
 
     @Override
@@ -561,16 +694,19 @@ public class WafCRS extends AviRestResource  {
       sb.append("class WafCRS {\n");
                   sb.append("    allowedRequestContentTypeCharsets: ").append(toIndentedString(allowedRequestContentTypeCharsets)).append("\n");
                         sb.append("    description: ").append(toIndentedString(description)).append("\n");
+                        sb.append("    features: ").append(toIndentedString(features)).append("\n");
                         sb.append("    files: ").append(toIndentedString(files)).append("\n");
                         sb.append("    groups: ").append(toIndentedString(groups)).append("\n");
                         sb.append("    integrity: ").append(toIndentedString(integrity)).append("\n");
                         sb.append("    integrityValues: ").append(toIndentedString(integrityValues)).append("\n");
                         sb.append("    markers: ").append(toIndentedString(markers)).append("\n");
+                        sb.append("    migrations: ").append(toIndentedString(migrations)).append("\n");
                         sb.append("    name: ").append(toIndentedString(name)).append("\n");
                         sb.append("    releaseDate: ").append(toIndentedString(releaseDate)).append("\n");
                         sb.append("    restrictedExtensions: ").append(toIndentedString(restrictedExtensions)).append("\n");
                         sb.append("    restrictedHeaders: ").append(toIndentedString(restrictedHeaders)).append("\n");
                         sb.append("    tenantRef: ").append(toIndentedString(tenantRef)).append("\n");
+                        sb.append("    train: ").append(toIndentedString(train)).append("\n");
                                     sb.append("    uuid: ").append(toIndentedString(uuid)).append("\n");
                         sb.append("    version: ").append(toIndentedString(version)).append("\n");
                   sb.append("}");

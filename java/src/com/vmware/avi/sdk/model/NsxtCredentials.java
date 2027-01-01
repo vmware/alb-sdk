@@ -21,13 +21,68 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class NsxtCredentials  {
+    @JsonProperty("last_login_at")
+    private Integer lastLoginAt;
+
+    @JsonProperty("last_login_successful")
+    private Boolean lastLoginSuccessful;
+
     @JsonProperty("password")
     private String password;
+
+    @JsonProperty("status_reason")
+    private String statusReason;
 
     @JsonProperty("username")
     private String username;
 
 
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Time of the last password login to the nsx-t manager, in milliseconds since epoch.
+     * Field introduced in 32.2.1.
+     * Unit is milliseconds.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * @return lastLoginAt
+     */
+    public Integer getLastLoginAt() {
+        return lastLoginAt;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Time of the last password login to the nsx-t manager, in milliseconds since epoch.
+     * Field introduced in 32.2.1.
+     * Unit is milliseconds.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * @param lastLoginAt set the lastLoginAt.
+     */
+    public void setLastLoginAt(Integer  lastLoginAt) {
+        this.lastLoginAt = lastLoginAt;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Whether the last password login to the nsx-t manager succeeded.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * @return lastLoginSuccessful
+     */
+    public Boolean getLastLoginSuccessful() {
+        return lastLoginSuccessful;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Whether the last password login to the nsx-t manager succeeded.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * @param lastLoginSuccessful set the lastLoginSuccessful.
+     */
+    public void setLastLoginSuccessful(Boolean  lastLoginSuccessful) {
+        this.lastLoginSuccessful = lastLoginSuccessful;
+    }
 
     /**
      * This is the getter method this will return the attribute value.
@@ -51,6 +106,32 @@ public class NsxtCredentials  {
      */
     public void setPassword(String  password) {
         this.password = password;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Reason the last password login to the nsx-t manager failed.
+     * Enum options - FAILURE_REASON_INVALID_CREDENTIALS, FAILURE_REASON_ENDPOINT_UNREACHABLE, FAILURE_REASON_CERTIFICATE_MISMATCH,
+     * FAILURE_REASON_ACCOUNT_INACTIVE, FAILURE_REASON_UNKNOWN.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * @return statusReason
+     */
+    public String getStatusReason() {
+        return statusReason;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Reason the last password login to the nsx-t manager failed.
+     * Enum options - FAILURE_REASON_INVALID_CREDENTIALS, FAILURE_REASON_ENDPOINT_UNREACHABLE, FAILURE_REASON_CERTIFICATE_MISMATCH,
+     * FAILURE_REASON_ACCOUNT_INACTIVE, FAILURE_REASON_UNKNOWN.
+     * Field introduced in 32.2.1.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * @param statusReason set the statusReason.
+     */
+    public void setStatusReason(String  statusReason) {
+        this.statusReason = statusReason;
     }
 
     /**
@@ -88,14 +169,20 @@ public class NsxtCredentials  {
       }
       NsxtCredentials objNsxtCredentials = (NsxtCredentials) o;
       return   Objects.equals(this.username, objNsxtCredentials.username)&&
-  Objects.equals(this.password, objNsxtCredentials.password);
+  Objects.equals(this.password, objNsxtCredentials.password)&&
+  Objects.equals(this.lastLoginSuccessful, objNsxtCredentials.lastLoginSuccessful)&&
+  Objects.equals(this.lastLoginAt, objNsxtCredentials.lastLoginAt)&&
+  Objects.equals(this.statusReason, objNsxtCredentials.statusReason);
     }
 
     @Override
     public String toString() {
       StringBuilder sb = new StringBuilder();
       sb.append("class NsxtCredentials {\n");
-                  sb.append("    password: ").append(toIndentedString(password)).append("\n");
+                  sb.append("    lastLoginAt: ").append(toIndentedString(lastLoginAt)).append("\n");
+                        sb.append("    lastLoginSuccessful: ").append(toIndentedString(lastLoginSuccessful)).append("\n");
+                        sb.append("    password: ").append(toIndentedString(password)).append("\n");
+                        sb.append("    statusReason: ").append(toIndentedString(statusReason)).append("\n");
                         sb.append("    username: ").append(toIndentedString(username)).append("\n");
                   sb.append("}");
       return sb.toString();

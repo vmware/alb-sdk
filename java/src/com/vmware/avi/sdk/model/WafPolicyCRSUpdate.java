@@ -24,6 +24,9 @@ public class WafPolicyCRSUpdate  {
     @JsonProperty("commit")
     private Boolean commit = false;
 
+    @JsonProperty("use_evaluation_mode_on_crs_update")
+    private Boolean useEvaluationModeOnCrsUpdate;
+
     @JsonProperty("waf_crs_ref")
     private String wafCrsRef;
 
@@ -53,6 +56,34 @@ public class WafPolicyCRSUpdate  {
      */
     public void setCommit(Boolean  commit) {
         this.commit = commit;
+    }
+
+    /**
+     * This is the getter method this will return the attribute value.
+     * Set new rules of the new crs into evaluation mode for this update.
+     * Overrides use_evaluation_mode_on_crs_update of the policy for this request only, it is not stored in the policy.
+     * If not set, the flag of the policy is used.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @return useEvaluationModeOnCrsUpdate
+     */
+    public Boolean getUseEvaluationModeOnCrsUpdate() {
+        return useEvaluationModeOnCrsUpdate;
+    }
+
+    /**
+     * This is the setter method to the attribute.
+     * Set new rules of the new crs into evaluation mode for this update.
+     * Overrides use_evaluation_mode_on_crs_update of the policy for this request only, it is not stored in the policy.
+     * If not set, the flag of the policy is used.
+     * Field introduced in 32.1.6.
+     * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+     * Default value when not specified in API or module is interpreted by Avi Controller as null.
+     * @param useEvaluationModeOnCrsUpdate set the useEvaluationModeOnCrsUpdate.
+     */
+    public void setUseEvaluationModeOnCrsUpdate(Boolean  useEvaluationModeOnCrsUpdate) {
+        this.useEvaluationModeOnCrsUpdate = useEvaluationModeOnCrsUpdate;
     }
 
     /**
@@ -94,7 +125,8 @@ public class WafPolicyCRSUpdate  {
       }
       WafPolicyCRSUpdate objWafPolicyCRSUpdate = (WafPolicyCRSUpdate) o;
       return   Objects.equals(this.wafCrsRef, objWafPolicyCRSUpdate.wafCrsRef)&&
-  Objects.equals(this.commit, objWafPolicyCRSUpdate.commit);
+  Objects.equals(this.commit, objWafPolicyCRSUpdate.commit)&&
+  Objects.equals(this.useEvaluationModeOnCrsUpdate, objWafPolicyCRSUpdate.useEvaluationModeOnCrsUpdate);
     }
 
     @Override
@@ -102,6 +134,7 @@ public class WafPolicyCRSUpdate  {
       StringBuilder sb = new StringBuilder();
       sb.append("class WafPolicyCRSUpdate {\n");
                   sb.append("    commit: ").append(toIndentedString(commit)).append("\n");
+                        sb.append("    useEvaluationModeOnCrsUpdate: ").append(toIndentedString(useEvaluationModeOnCrsUpdate)).append("\n");
                         sb.append("    wafCrsRef: ").append(toIndentedString(wafCrsRef)).append("\n");
                   sb.append("}");
       return sb.toString();
