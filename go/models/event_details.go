@@ -413,6 +413,9 @@ type EventDetails struct {
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	NwSummarizedDetails *SummarizedInfo `json:"nw_summarized_details,omitempty"`
 
+	// Client secret rotation or reset details. Field introduced in 32.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	Oauth2ClientSecretDetails *OAuth2ClientSecretDetails `json:"oauth2_client_secret_details,omitempty"`
+
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	OciInfo *OCISetup `json:"oci_info,omitempty"`
 

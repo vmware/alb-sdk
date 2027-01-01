@@ -35,7 +35,7 @@ type OAuthProfile struct {
 	// Type of OAuth profile which defines the usage type. Enum options - CLIENT_OAUTH, CONTROLLER_OAUTH. Field introduced in 30.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	OauthProfileType *string `json:"oauth_profile_type,omitempty"`
 
-	// Type of OAuth Provider when using controller oauth as oauth profile type. Enum options - OAUTH_CSP, OAUTH_VCF, OAUTH_OIDC. Field introduced in 30.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	// Type of OAuth Provider when using controller oauth as oauth profile type. Enum options - OAUTH_CSP, OAUTH_VCF, OAUTH_OIDC, OAUTH_VCF_IAM, OAUTH_SERVICE. Field introduced in 30.1.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	OauthProvider *string `json:"oauth_provider,omitempty"`
 
 	// Buffering size for the responses from the OAUTH enpoints. Allowed values are 0-32768000. Field introduced in 21.1.3. Unit is BYTES. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
