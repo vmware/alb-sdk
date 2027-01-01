@@ -56,7 +56,7 @@ type SSLCertificate struct {
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	Subject *SSLCertificateDescription `json:"subject,omitempty"`
 
-	// subjectAltName that provides additional subject identities. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	// subjectAltName that provides additional subject identities. A value without a prefix is a DNS name (wildcards allowed) or an IP address. Use the prefixes email , URI  and UPN  for an email address, a URI (with scheme) and a user principal name respectively. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	SubjectAltNames []string `json:"subject_alt_names,omitempty"`
 
 	//  Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.

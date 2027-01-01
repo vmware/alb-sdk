@@ -19,6 +19,9 @@ type WafCRS struct {
 	// Required: true
 	Description *string `json:"description"`
 
+	// Features used by rules in this ruleset, with the minimum Avi releases that support them. Used by controller and UI to report rules that are skipped on systems without a feature. The feature check itself is done by the Service Engine. Field introduced in 32.1.6. Maximum of 64 items allowed. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	Features []*WafCRSFeatureInfo `json:"features,omitempty"`
+
 	// List of Data Files used for WAF Rules. Field introduced in 30.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	Files []*WafDataFile `json:"files,omitempty"`
 
@@ -34,6 +37,9 @@ type WafCRS struct {
 
 	// List of labels to be used for granular RBAC. Field introduced in 20.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	Markers []*RoleFilterMatchLabel `json:"markers,omitempty"`
+
+	// Rule mappings from older trains to this CRS, at most one per source train. Used when a policy is moved to this CRS to migrate its exclusions and overrides. Field introduced in 32.1.6. Maximum of 4 items allowed. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	Migrations []*WafCRSMigration `json:"migrations,omitempty"`
 
 	// The name of this ruleset object. Field introduced in 18.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	// Required: true
@@ -51,6 +57,9 @@ type WafCRS struct {
 
 	// Tenant that this object belongs to. It is a reference to an object of type Tenant. Field introduced in 18.2.1. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
 	TenantRef *string `json:"tenant_ref,omitempty"`
+
+	// CRS train (upstream major release) of this ruleset. Part of the integrity value for CRS-4 and later trains. Enum options - WAF_CRS_TRAIN_3, WAF_CRS_TRAIN_4. Field introduced in 32.1.6. Allowed with any value in Enterprise, Essentials, Basic, Enterprise with Cloud Services edition.
+	Train *string `json:"train,omitempty"`
 
 	// url
 	// Read Only: true
